@@ -806,7 +806,11 @@ def build_momiji_pickup(tours: dict, max_items=None) -> str:
         },
         "winter": {
             "tags": {"winter"},          # ツアー管理ツールの「冬のツアー」
-            "exclude": set(),
+            # 冬のピックアップに載せないツアー（タグはwinterでも外したいもの）
+            "exclude": {
+                "kayabuki_housui",           # 美山かやぶきの里 一斉放水（12/1限定）
+                "youkoku_special_private",   # 誰もいない朝の楊谷寺（紅葉時期のツアー・最終12/2）
+            },
             "title": "❄️ 冬のツアー ピックアップ",
             "sub": "これから開催の、この冬おすすめのツアーをご紹介",
             "css": " is-winter",
