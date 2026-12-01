@@ -786,19 +786,35 @@ def build_tour_cards(tours: dict) -> str:
 
 def build_momiji_pickup(tours: dict, max_items=None) -> str:
     """
-    タグに「autumn」または「秋のツアー」を含むツアーをピックアップして、
-    ヘッダー直下に表示する紅葉ツアー特集セクションのHTMLを生成する。
-    既存のカレンダー／ツアー一覧のJS（フィルター・お気に入り等）には一切依存しない、
-    画像とリンクだけの独立した静的ブロック。
+    ヘッダー直下に表示する「季節のツアー ピックアップ」（カルーセル）のHTMLを生成する。
+    PICKUP_SEASON で選んだテーマのタグが付いた、今後開催のツアーだけを開催日が近い順に並べる。
+    （関数名・CSSクラス名は紅葉特集のときのまま momiji を使っています）
     """
     import datetime as _dt3, re as _re3
     _today = _dt3.date.today()
     SKIP_KEYS = {"uma", "yokokuji_shuttle", "shojuin_sogei", "narihira_nishiyama", "momidiya", "nuigurumi2026", "nuigurumi2026-2"}
-    # 紅葉ピックアップから手動で除外したいツアー（タグはautumnでも紅葉の内容ではないもの等）
-    MOMIJI_MANUAL_EXCLUDE = {"kyotanba_kuromame"}
-    # momijiタグ（ツアー管理ツールで手動設定）のツアーのみピックアップ
-    # autumnタグ全体ではなくmomijiタグで絞ることで「秋だが紅葉ではない」ツアーを除外
-    AUTUMN_TAGS = {"momiji"}
+
+    # ▼ 季節を切り替えるときは、ここを書き換えるだけでOK（"winter" / "momiji"）
+    PICKUP_SEASON = "winter"
+    PICKUP_THEMES = {
+        "momiji": {
+            "tags": {"momiji"},          # ツアー管理ツールの「🍁 紅葉ツアー」
+            "exclude": {"kyotanba_kuromame"},
+            "title": "🍁 紅葉のツアー ピックアップ",
+            "sub": "この秋おすすめの紅葉ツアーをご紹介",
+            "css": "",
+        },
+        "winter": {
+            "tags": {"winter"},          # ツアー管理ツールの「冬のツアー」
+            "exclude": set(),
+            "title": "❄️ 冬のツアー ピックアップ",
+            "sub": "これから開催の、この冬おすすめのツアーをご紹介",
+            "css": " is-winter",
+        },
+    }
+    THEME = PICKUP_THEMES[PICKUP_SEASON]
+    PICKUP_TAGS = THEME["tags"]
+    MOMIJI_MANUAL_EXCLUDE = THEME["exclude"]
 
     def _is_all_past(tour):
         set_year_ctx(tour)
@@ -856,8 +872,8 @@ def build_momiji_pickup(tours: dict, max_items=None) -> str:
         if _is_all_past(tour):
             continue
         tags = tour.get("tags", [])
-        # momijiタグがないものは除外（autumnタグのみのツアーも除外）
-        if "momiji" not in tags:
+        # 選んだ季節のタグがないものは除外
+        if not PICKUP_TAGS.intersection(tags):
             continue
         # 満席のツアーは除外する（ツアーカードのバッジ判定と同じロジック）
         statuses = tour.get("statuses", [])
@@ -890,10 +906,10 @@ def build_momiji_pickup(tours: dict, max_items=None) -> str:
       </a>""")
 
     cards_html = "\n".join(cards)
-    return f"""<div class="momiji-pickup" id="momiji-pickup-section">
+    return f"""<div class="momiji-pickup{THEME['css']}" id="momiji-pickup-section">
   <div class="momiji-pickup-head">
-    <span class="momiji-pickup-title">🍁 紅葉のツアー ピックアップ</span>
-    <span class="momiji-pickup-sub">この秋おすすめの紅葉ツアーをご紹介</span>
+    <span class="momiji-pickup-title">{THEME['title']}</span>
+    <span class="momiji-pickup-sub">{THEME['sub']}</span>
   </div>
   <div class="momiji-carousel-wrap">
     <button class="momiji-btn momiji-btn-prev" onclick="momijiMove(-1)">&#8249;</button>
@@ -1048,6 +1064,16 @@ HTML_TEMPLATE = """\
     .momiji-btn:hover {{ background:rgba(139,58,30,1); }}
     .momiji-btn-prev {{ left:4px; }}
     .momiji-btn-next {{ right:4px; }}
+    /* 冬のツアー ピックアップ用の配色 */
+    .momiji-pickup.is-winter {{ background: linear-gradient(180deg,#f3f6f9,#e8eef4); border-color: #cdd8e3; }}
+    .momiji-pickup.is-winter .momiji-pickup-title {{ color: #2f4a66; }}
+    .momiji-pickup.is-winter .momiji-pickup-sub {{ color: #6a8099; }}
+    .momiji-pickup.is-winter .momiji-card-inner {{ border-color: #cdd8e3; }}
+    .momiji-pickup.is-winter .momiji-card.is-center .momiji-card-inner {{ box-shadow: 0 6px 20px rgba(47,74,102,0.25); }}
+    .momiji-pickup.is-winter .momiji-card-price {{ color: #2f4a66; }}
+    .momiji-pickup.is-winter .momiji-dot.active {{ background: #2f4a66; }}
+    .momiji-pickup.is-winter .momiji-btn {{ background: rgba(47,74,102,0.82); }}
+    .momiji-pickup.is-winter .momiji-btn:hover {{ background: rgba(47,74,102,1); }}
     @media(max-width:700px) {{
       .momiji-card {{ flex: 0 0 33.333%; }}
       .momiji-carousel-wrap {{ padding: 8px 36px 8px; }}
