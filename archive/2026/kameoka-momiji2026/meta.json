@@ -14,5 +14,8 @@
  "url": "https://travel.mk-group.co.jp/tourkyoto/kameoka-momiji2026/",
  "captured_at": "2026-11-26T08:58:38",
  "text_len": 3105,
- "hero": ""
+ "hero": "",
+ "frozen": true,
+ "frozen_reason": "日程がすべて終了",
+ "frozen_at": "2026-12-01"
 }

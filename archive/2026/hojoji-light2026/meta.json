@@ -18,5 +18,8 @@
  "url": "https://travel.mk-group.co.jp/tourkyoto/hojoji-light2026/",
  "captured_at": "2026-11-26T08:58:38",
  "text_len": 2676,
- "hero": ""
+ "hero": "",
+ "frozen": true,
+ "frozen_reason": "募集終了の表示",
+ "frozen_at": "2026-12-01"
 }

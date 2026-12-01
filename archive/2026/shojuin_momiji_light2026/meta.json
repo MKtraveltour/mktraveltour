@@ -16,5 +16,8 @@
  "url": "https://travel.mk-group.co.jp/tourkyoto/shojuin_momiji_light2026/",
  "captured_at": "2026-11-26T08:58:38",
  "text_len": 2138,
- "hero": "ec0005ce0398.png"
+ "hero": "ec0005ce0398.png",
+ "frozen": true,
+ "frozen_reason": "募集終了の表示",
+ "frozen_at": "2026-12-01"
 }
