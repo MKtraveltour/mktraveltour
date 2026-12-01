@@ -1077,6 +1077,10 @@ HTML_TEMPLATE = """\
     @media(max-width:700px) {{
       .momiji-card {{ flex: 0 0 33.333%; }}
       .momiji-carousel-wrap {{ padding: 8px 36px 8px; }}
+      /* スマホは写真だけを表示（タイトル・料金の白地部分をカット） */
+      .momiji-card-inner {{ aspect-ratio: 10 / 7; }}
+      .momiji-card-img {{ height: 100%; }}
+      .momiji-card-body {{ display: none; }}
     }}
     /* レポートビューワー */
     .report-viewer-overlay {{ display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:10000;align-items:center;justify-content:center;flex-direction:column; }}

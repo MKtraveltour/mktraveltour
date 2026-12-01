@@ -91,6 +91,10 @@
     @media(max-width:700px) {
       .momiji-card { flex: 0 0 33.333%; }
       .momiji-carousel-wrap { padding: 8px 36px 8px; }
+      /* スマホは写真だけを表示（タイトル・料金の白地部分をカット） */
+      .momiji-card-inner { aspect-ratio: 10 / 7; }
+      .momiji-card-img { height: 100%; }
+      .momiji-card-body { display: none; }
     }
     /* レポートビューワー */
     .report-viewer-overlay { display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:10000;align-items:center;justify-content:center;flex-direction:column; }
@@ -515,7 +519,7 @@
   <a href="https://www.mk-group.co.jp/mktravel/list_008_2024" target="_blank" style="display:block;padding:6px 0;font-size:13px;color:#5c4a32;">📁 2024年</a>
 </div>
 
-<p class="updated-note">最終更新: 2026年12月01日 13:02</p>
+<p class="updated-note">最終更新: 2026年12月01日 13:06</p>
 
 <div class="page-wrap">
 
