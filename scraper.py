@@ -113,6 +113,8 @@ TOUR_URLS = {
 
     "temmangu_2027": "https://travel.mk-group.co.jp/tourkyoto/ikimitenmangu2027/",
 
+    "myomanji-haiku": "https://travel.mk-group.co.jp/tourkyoto/myomanji-haiku/",
+
 }
 
 HEADERS = {
