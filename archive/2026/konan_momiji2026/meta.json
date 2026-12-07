@@ -13,5 +13,8 @@
  "url": "https://travel.mk-group.co.jp/tourkyoto/konan_momiji2026/",
  "captured_at": "2026-12-02T08:57:15",
  "text_len": 2726,
- "hero": ""
+ "hero": "",
+ "frozen": true,
+ "frozen_reason": "日程がすべて終了",
+ "frozen_at": "2026-12-07"
 }

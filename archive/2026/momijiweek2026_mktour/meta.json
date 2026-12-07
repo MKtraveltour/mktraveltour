@@ -14,5 +14,8 @@
  "url": "https://travel.mk-group.co.jp/tourkyoto/momijiweek2026_mktour/",
  "captured_at": "2026-12-02T08:57:15",
  "text_len": 3696,
- "hero": "8bfa19e4c1f3.jpg"
+ "hero": "8bfa19e4c1f3.jpg",
+ "frozen": true,
+ "frozen_reason": "日程がすべて終了",
+ "frozen_at": "2026-12-07"
 }

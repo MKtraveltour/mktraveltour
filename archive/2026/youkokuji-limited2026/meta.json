@@ -20,5 +20,8 @@
  "url": "https://travel.mk-group.co.jp/tourkyoto/youkokuji-limited2026/",
  "captured_at": "2026-12-02T08:57:15",
  "text_len": 2290,
- "hero": "c6d8ae0db36a.jpg"
+ "hero": "c6d8ae0db36a.jpg",
+ "frozen": true,
+ "frozen_reason": "日程がすべて終了",
+ "frozen_at": "2026-12-07"
 }
