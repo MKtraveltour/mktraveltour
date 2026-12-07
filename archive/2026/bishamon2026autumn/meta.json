@@ -15,5 +15,8 @@
  "url": "https://travel.mk-group.co.jp/tourkyoto/bishamon2026autumn/?",
  "captured_at": "2026-12-07T09:04:13",
  "text_len": 1378,
- "hero": ""
+ "hero": "",
+ "frozen": true,
+ "frozen_reason": "募集終了の表示",
+ "frozen_at": "2026-12-07"
 }
