@@ -548,7 +548,7 @@ def build_tour_cards(tours: dict) -> str:
                     date_found = True
                     if dt >= _today: future_found = True
                 except: pass
-            period = _re2.search(r"(\d{1,2})/(\d{1,2}).*?[～~].*(\d{1,2})/(\d{1,2})", ds)
+            period = _re2.search(r"(\d{1,2})/(\d{1,2}).*?[～~].*(?<!\d)(\d{1,2})/(\d{1,2})", ds)  # 終了日の月を1桁だけ読まないよう(?<!\d)を付ける（例: 12/6 を 2/6 と誤読しない）
             if period:
                 mo2, day2 = int(period.group(3)), int(period.group(4))
                 try:
