@@ -199,7 +199,8 @@
     .article-modal-overlay { display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9998;align-items:center;justify-content:center; }
     .article-modal-overlay.show { display:flex; }
     .article-modal { background:#fff;border-radius:12px;max-width:680px;width:90%;max-height:85vh;overflow-y:auto;padding:24px;position:relative; }
-    .article-modal-close { position:absolute;top:12px;right:16px;font-size:20px;cursor:pointer;color:#999; }
+    .article-modal-close { position:absolute;top:8px;right:10px;font-size:24px;line-height:1;padding:6px 8px;cursor:pointer;color:#999; }
+    #article-modal-content .news-meta { padding-right: 34px; }  /* ✕ボタンとカテゴリが重ならないように */
     .news-body { display:flex; gap:14px; align-items:flex-start; }
     .news-photo { flex:0 0 220px; max-width:220px; }
     .news-photo img { width:100%; border-radius:6px; object-fit:cover; height:160px; }
@@ -211,10 +212,30 @@
       .news-photo img { height:200px; width:100%; }
     }
     .news-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .nav-avatar { width: 30px; height: 30px; border-radius: 50%; background: #8b7355; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 500; flex-shrink: 0; }
-    .news-author { font-size: 12px; font-weight: 500; color: #5c4a32; }
-    .news-dt { font-size: 11px; color: #999; }
-    .news-text { font-size: 12px; color: #3c2e1e; line-height: 1.6; }
+    .nav-avatar { width: 34px; height: 34px; border-radius: 50%; background: #8b7355; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 500; flex-shrink: 0; }
+    .news-author { font-size: 14px; font-weight: 500; color: #5c4a32; }
+    .news-dt { font-size: 13px; color: #888; }
+    .news-cat { margin-left: auto; font-size: 12px; padding: 3px 10px; border-radius: 10px; color: #fff; }
+    /* 記事のタイトル・本文（50〜60代でも読みやすい大きさ） */
+    .news-title { font-size: 18px; font-weight: 500; color: #3c2e1e; line-height: 1.5; margin: 4px 0 10px; }
+    .news-text { font-size: 16px; color: #3c2e1e; line-height: 1.9; }
+    .news-text .map-btn { font-size: 14px !important; padding: 8px 16px !important; }
+    /* バックナンバー：年月ごとのプルダウン */
+    .bn-month { display:flex; align-items:center; justify-content:space-between; padding:6px 8px 6px 14px; font-size:11px; color:#5c4a32; font-weight:500; cursor:pointer; border-radius:4px; }
+    .bn-month:hover { background:#f0ebe2; }
+    .bn-month.open { background:#f5ede0; color:#8b7355; }
+    .bn-arrow { display:inline-block; margin-right:4px; font-size:10px; transition:transform 0.2s; }
+    .bn-month.open .bn-arrow { transform:rotate(90deg); }
+    .bn-count { font-size:10px; color:#a08c70; font-weight:400; }
+    .bn-month-body { display:none; padding:2px 0 6px; }
+    .bn-month-sp { font-size:13px; padding:8px 10px; border-bottom:1px solid #ede8e0; border-radius:0; }
+    .bn-month-sp .bn-count { font-size:12px; }
+    /* 記事の写真：タップで拡大 */
+    .news-photos img { cursor: zoom-in; }
+    @media (max-width: 600px) {
+      .article-modal { padding: 20px 16px; width: 94%; }
+      .news-title { font-size: 17px; }
+    }
     .news-tag { color: #8b7355; font-size: 11px; margin-top: 4px; }
     .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 20px; }
     .pt { border-radius: 6px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fff; font-weight: 500; cursor: pointer; }
@@ -426,7 +447,7 @@
   </div>
   <div style="font-size:13px;color:#5c4a32;padding:6px 0 4px;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ede8e0;" onclick="var b=this.nextElementSibling;b.style.display=b.style.display==='none'?'block':'none';">バックナンバー<span style="font-size:10px;color:#8b7355;">▼</span></div>
   <div style="display:none;padding:4px 0 6px;">
-    <a href="#article-028" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('028')">祇園祭との繋がり</a><a href="#article-029" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('029')">美味しいものとツアー造成</a><a href="#article-027" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('027')">準備の裏側をこっそりご紹介</a><a href="#article-026" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('026')">恵みの雨とおいしい秋</a><a href="#article-025" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('025')">ディープな京都を発信したい！</a><a href="#article-024" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('024')">紅葉のお問合せ増えてます！</a><a href="#article-023" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('023')">秋の味覚をお持ち帰り！</a><a href="#article-022" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('022')">秋の訪れを感じて</a><a href="#article-021" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('021')">できれば秘密にしておきたい、とっておきの場所へ</a><a href="#article-020" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('020')">試食会をしてきました！</a><a href="#article-019" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('019')">新たな機能を追加しました！</a><a href="#article-018" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('018')">夜に浮かぶ紅葉</a><a href="#article-017" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('017')">果たして需要はいかほどでしょうか。</a><a href="#article-015" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('015')">彩り豊かに、風に舞う風車</a><a href="#article-016" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('016')">生まれたばかりの可愛いが詰まったその名もぬいぐるみ神社</a><a href="#article-014" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('014')">とても魅力的な施設でした</a><a href="#article-013" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('013')">時代劇の聖地巡礼！</a><a href="#article-011" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('011')">神秘を肌で感じるパワースポット</a><a href="#article-012" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('012')">暑すぎる…</a><a href="#article-010" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('010')">今は昔</a><a href="#article-007" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('007')">紫陽花、良いですよね！</a><a href="#article-009" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('009')">バックヤードツアー</a><a href="#article-004" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('004')">中の人2号です</a><a href="#article-003" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('003')">仲間が増えました</a><a href="#article-006" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('006')">いざ秘境へ！</a><a href="#article-001" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('001')">担当よりご挨拶</a><a href="#article-005" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('005')">あいにくの天気の中</a><a href="#article-002" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('002')">美山のとある場所より</a>
+    <div class="bn-month bn-month-sp" onclick="toggleBnMonth(this)"><span><span class="bn-arrow">▸</span>2026年11月</span><span class="bn-count">1件</span></div><div class="bn-month-body"><a href="#article-028" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('028')">祇園祭との繋がり</a></div><div class="bn-month bn-month-sp" onclick="toggleBnMonth(this)"><span><span class="bn-arrow">▸</span>2026年10月</span><span class="bn-count">4件</span></div><div class="bn-month-body"><a href="#article-029" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('029')">美味しいものとツアー造成</a><a href="#article-027" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('027')">準備の裏側をこっそりご紹介</a><a href="#article-026" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('026')">恵みの雨とおいしい秋</a><a href="#article-025" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('025')">ディープな京都を発信したい！</a></div><div class="bn-month bn-month-sp" onclick="toggleBnMonth(this)"><span><span class="bn-arrow">▸</span>2026年9月</span><span class="bn-count">7件</span></div><div class="bn-month-body"><a href="#article-024" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('024')">紅葉のお問合せ増えてます！</a><a href="#article-023" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('023')">秋の味覚をお持ち帰り！</a><a href="#article-022" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('022')">秋の訪れを感じて</a><a href="#article-021" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('021')">できれば秘密にしておきたい、とっておきの場所へ</a><a href="#article-020" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('020')">試食会をしてきました！</a><a href="#article-019" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('019')">新たな機能を追加しました！</a><a href="#article-018" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('018')">夜に浮かぶ紅葉</a></div><div class="bn-month bn-month-sp" onclick="toggleBnMonth(this)"><span><span class="bn-arrow">▸</span>2026年8月</span><span class="bn-count">4件</span></div><div class="bn-month-body"><a href="#article-017" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('017')">果たして需要はいかほどでしょうか。</a><a href="#article-015" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('015')">彩り豊かに、風に舞う風車</a><a href="#article-016" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('016')">生まれたばかりの可愛いが詰まったその名もぬいぐるみ神社</a><a href="#article-014" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('014')">とても魅力的な施設でした</a></div><div class="bn-month bn-month-sp" onclick="toggleBnMonth(this)"><span><span class="bn-arrow">▸</span>2026年7月</span><span class="bn-count">6件</span></div><div class="bn-month-body"><a href="#article-013" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('013')">時代劇の聖地巡礼！</a><a href="#article-011" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('011')">神秘を肌で感じるパワースポット</a><a href="#article-012" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('012')">暑すぎる…</a><a href="#article-010" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('010')">今は昔</a><a href="#article-007" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('007')">紫陽花、良いですよね！</a><a href="#article-009" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('009')">バックヤードツアー</a></div><div class="bn-month bn-month-sp" onclick="toggleBnMonth(this)"><span><span class="bn-arrow">▸</span>2026年6月</span><span class="bn-count">5件</span></div><div class="bn-month-body"><a href="#article-004" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('004')">中の人2号です</a><a href="#article-003" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('003')">仲間が増えました</a><a href="#article-006" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('006')">いざ秘境へ！</a><a href="#article-001" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('001')">担当よりご挨拶</a><a href="#article-005" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('005')">あいにくの天気の中</a></div><div class="bn-month bn-month-sp" onclick="toggleBnMonth(this)"><span><span class="bn-arrow">▸</span>2026年5月</span><span class="bn-count">1件</span></div><div class="bn-month-body"><a href="#article-002" style="display:block;padding:5px 12px;font-size:12px;color:#5c4a32;" onclick="closeSp();scrollToArticle('002')">美山のとある場所より</a></div>
   </div>
 </div>
 <div class="sp-panel" id="sp-season">
@@ -532,7 +553,7 @@
   <a href="https://www.mk-group.co.jp/mktravel/list_008_2024" target="_blank" style="display:block;padding:6px 0;font-size:13px;color:#5c4a32;">📁 2024年</a>
 </div>
 
-<p class="updated-note">最終更新: 2026年12月11日 18:16</p>
+<p class="updated-note">最終更新: 2026年12月11日 18:47</p>
 
 <div class="page-wrap">
 
@@ -594,7 +615,7 @@
           <span style="display:flex;align-items:center;gap:4px;"><i class="ti ti-chevron-right" style="font-size:11px;"></i>バックナンバー</span>
         </div>
         <div class="bnav-season-body" id="backnumber-articles-body">
-          <a href="#article-028" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('028')">祇園祭との繋がり</a><a href="#article-029" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('029')">美味しいものとツアー造成</a><a href="#article-027" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('027')">準備の裏側をこっそりご紹介</a><a href="#article-026" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('026')">恵みの雨とおいしい秋</a><a href="#article-025" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('025')">ディープな京都を発信したい！</a><a href="#article-024" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('024')">紅葉のお問合せ増えてます！</a><a href="#article-023" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('023')">秋の味覚をお持ち帰り！</a><a href="#article-022" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('022')">秋の訪れを感じて</a><a href="#article-021" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('021')">できれば秘密にしておきたい、とっておきの場所へ</a><a href="#article-020" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('020')">試食会をしてきました！</a><a href="#article-019" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('019')">新たな機能を追加しました！</a><a href="#article-018" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('018')">夜に浮かぶ紅葉</a><a href="#article-017" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('017')">果たして需要はいかほどでしょうか。</a><a href="#article-015" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('015')">彩り豊かに、風に舞う風車</a><a href="#article-016" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('016')">生まれたばかりの可愛いが詰まったその名もぬいぐるみ神社</a><a href="#article-014" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('014')">とても魅力的な施設でした</a><a href="#article-013" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('013')">時代劇の聖地巡礼！</a><a href="#article-011" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('011')">神秘を肌で感じるパワースポット</a><a href="#article-012" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('012')">暑すぎる…</a><a href="#article-010" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('010')">今は昔</a><a href="#article-007" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('007')">紫陽花、良いですよね！</a><a href="#article-009" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('009')">バックヤードツアー</a><a href="#article-004" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('004')">中の人2号です</a><a href="#article-003" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('003')">仲間が増えました</a><a href="#article-006" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('006')">いざ秘境へ！</a><a href="#article-001" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('001')">担当よりご挨拶</a><a href="#article-005" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('005')">あいにくの天気の中</a><a href="#article-002" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('002')">美山のとある場所より</a>
+          <div class="bn-month" onclick="toggleBnMonth(this)"><span><span class="bn-arrow">▸</span>2026年11月</span><span class="bn-count">1件</span></div><div class="bn-month-body"><a href="#article-028" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('028')">祇園祭との繋がり</a></div><div class="bn-month" onclick="toggleBnMonth(this)"><span><span class="bn-arrow">▸</span>2026年10月</span><span class="bn-count">4件</span></div><div class="bn-month-body"><a href="#article-029" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('029')">美味しいものとツアー造成</a><a href="#article-027" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('027')">準備の裏側をこっそりご紹介</a><a href="#article-026" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('026')">恵みの雨とおいしい秋</a><a href="#article-025" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('025')">ディープな京都を発信したい！</a></div><div class="bn-month" onclick="toggleBnMonth(this)"><span><span class="bn-arrow">▸</span>2026年9月</span><span class="bn-count">7件</span></div><div class="bn-month-body"><a href="#article-024" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('024')">紅葉のお問合せ増えてます！</a><a href="#article-023" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('023')">秋の味覚をお持ち帰り！</a><a href="#article-022" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('022')">秋の訪れを感じて</a><a href="#article-021" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('021')">できれば秘密にしておきたい、とっておきの場所へ</a><a href="#article-020" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('020')">試食会をしてきました！</a><a href="#article-019" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('019')">新たな機能を追加しました！</a><a href="#article-018" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('018')">夜に浮かぶ紅葉</a></div><div class="bn-month" onclick="toggleBnMonth(this)"><span><span class="bn-arrow">▸</span>2026年8月</span><span class="bn-count">4件</span></div><div class="bn-month-body"><a href="#article-017" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('017')">果たして需要はいかほどでしょうか。</a><a href="#article-015" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('015')">彩り豊かに、風に舞う風車</a><a href="#article-016" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('016')">生まれたばかりの可愛いが詰まったその名もぬいぐるみ神社</a><a href="#article-014" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('014')">とても魅力的な施設でした</a></div><div class="bn-month" onclick="toggleBnMonth(this)"><span><span class="bn-arrow">▸</span>2026年7月</span><span class="bn-count">6件</span></div><div class="bn-month-body"><a href="#article-013" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('013')">時代劇の聖地巡礼！</a><a href="#article-011" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('011')">神秘を肌で感じるパワースポット</a><a href="#article-012" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('012')">暑すぎる…</a><a href="#article-010" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('010')">今は昔</a><a href="#article-007" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('007')">紫陽花、良いですよね！</a><a href="#article-009" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('009')">バックヤードツアー</a></div><div class="bn-month" onclick="toggleBnMonth(this)"><span><span class="bn-arrow">▸</span>2026年6月</span><span class="bn-count">5件</span></div><div class="bn-month-body"><a href="#article-004" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('004')">中の人2号です</a><a href="#article-003" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('003')">仲間が増えました</a><a href="#article-006" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('006')">いざ秘境へ！</a><a href="#article-001" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('001')">担当よりご挨拶</a><a href="#article-005" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('005')">あいにくの天気の中</a></div><div class="bn-month" onclick="toggleBnMonth(this)"><span><span class="bn-arrow">▸</span>2026年5月</span><span class="bn-count">1件</span></div><div class="bn-month-body"><a href="#article-002" style="padding-left:30px;font-size:10px;" onclick="scrollToArticle('002')">美山のとある場所より</a></div>
         </div>
       </div>
     </div>
@@ -744,10 +765,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-12-07</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#c0392b;color:#fff;">New！</span>
+          <span class="news-cat" style="background:#c0392b;">New！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">散り紅葉だとか、錦の絨毯だとか</div>
+          <div class="news-title">散り紅葉だとか、錦の絨毯だとか</div>
           <div class="news-text">先日の大雨で紅葉の盛りはしっかり終わってしまいました。<br><br>本日訪問させていただいた寺社でも鮮やかな紅葉の絨毯が…。<br><br>綺麗だなと思うのですが、やはり散る前の鮮やかな色合いが好きなので、機会を逃してしまったことが少し残念でした。<br>来年も皆様と紅葉のシーズンにお会いできますように。</div>
           <div class="news-photos" style="grid-template-columns:repeat(3,1fr);"><img src="20261207_hanatyouzu.jpg" alt="散り紅葉だとか、錦の絨毯だとか"><img src="20261207_kissyoumomizi.jpg" alt="散り紅葉だとか、錦の絨毯だとか"><img src="20261207_syourinji_mizu.jpg" alt="散り紅葉だとか、錦の絨毯だとか"></div>
         </div>
@@ -759,10 +780,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-12-01</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#e67e22;color:#fff;">企画のたまご</span>
+          <span class="news-cat" style="background:#e67e22;">企画のたまご</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">新たな試み！俳句の旅</div>
+          <div class="news-title">新たな試み！俳句の旅</div>
           <div class="news-text">「雪月花の三名庭」のひとつ、「雪の庭」でも知られる妙満寺にて、新たなツアーを開催予定です！<br><br>実は、俳諧ゆかりの地でもあることをご存じでしょうか？<br><br>今回は、先生をお招きして楽しむ特別企画 「俳句の旅」 を近日公開予定！<br><br>歴史ある妙満寺で、いつもとはひと味違う京都の魅力を体験してみませんか？<br><br>どうぞお楽しみに！</div>
           
         </div>
@@ -774,10 +795,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-11-26</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#27ae60;color:#fff;">完成！</span>
+          <span class="news-cat" style="background:#27ae60;">完成！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">順調に催行されています！</div>
+          <div class="news-title">順調に催行されています！</div>
           <div class="news-text">シフト勤務都合上なかなか更新業務にあたることのできない担当者です…。<br><br>いよいよ前回の投稿から10日もあけてしまった事実に愕然としております…。<br><br>さて！いよいよ多数催行済み/催行決定が決まっている弊社ツアーの各地点から見事な紅葉の写真が届けられております！<br>今年も例年通りあるいは若干遅いか？くらいの色づきで十分に皆様にお楽しみいただけるような美しさになっております！<br>三連休中のツアーに同行した担当者より現地の様子をちょっとだけお届け…！<br><br>1枚目から勝持寺・十輪寺・法常寺・岩王寺。<br>京都市内の各名所に負けないくらいの迫力でゆったりとお楽しみいただけます。</div>
           <div class="news-photos" style="grid-template-columns:repeat(3,1fr);"><img src="20261121 勝持寺__23633939.jpg" alt="順調に催行されています！"><img src="20261121 十輪寺__23633929.jpg" alt="順調に催行されています！"><img src="20261121 法常寺__23707656.jpg" alt="順調に催行されています！"><img src="20261122 綾部 岩王寺__24043529.jpg" alt="順調に催行されています！"></div>
         </div>
@@ -789,11 +810,11 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-11-16</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#c0392b;color:#fff;">New！</span>
+          <span class="news-cat" style="background:#c0392b;">New！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">いよいよ紅葉シーズン到来！</div>
-          <div class="news-text">いつもこのページをご覧いただいている皆様にMK外商部の「ちょっととっておき」をご紹介！<br><br>弊社では多数寄せられる紅葉状況のお問い合わせに対応するために<br>京都市観光協会様から寄せられた紅葉情報を端末上でまとめて確認できるようにGoogleマップにまとめています！<br><br>弊社ツアーの訪問先も！そうでない場所も！<br>このホームページでだけこっそり最新情報が確認できるように公開しちゃいます！<br>この機会に是非ご覧ください！<br><a href="https://www.google.com/maps/d/viewer?mid=1tuQ_V7Aly5Jg_PAITJOAMx_sXgEXtGs" target="_blank" rel="noopener" onclick="event.stopPropagation();" style="display:inline-block;margin:4px 0;padding:6px 14px;border-radius:999px;background:#8b7355;color:#fff;font-size:12px;text-decoration:none;">📍 地図を開く</a></div>
+          <div class="news-title">いよいよ紅葉シーズン到来！</div>
+          <div class="news-text">いつもこのページをご覧いただいている皆様にMK外商部の「ちょっととっておき」をご紹介！<br><br>弊社では多数寄せられる紅葉状況のお問い合わせに対応するために<br>京都市観光協会様から寄せられた紅葉情報を端末上でまとめて確認できるようにGoogleマップにまとめています！<br><br>弊社ツアーの訪問先も！そうでない場所も！<br>このホームページでだけこっそり最新情報が確認できるように公開しちゃいます！<br>この機会に是非ご覧ください！<br><a class="map-btn" href="https://www.google.com/maps/d/viewer?mid=1tuQ_V7Aly5Jg_PAITJOAMx_sXgEXtGs" target="_blank" rel="noopener" onclick="event.stopPropagation();" style="display:inline-block;margin:4px 0;padding:6px 14px;border-radius:999px;background:#8b7355;color:#fff;font-size:12px;text-decoration:none;">📍 地図を開く</a></div>
           
         </div>
       </div>
@@ -804,10 +825,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-11-13</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#2980b9;color:#fff;">進捗報告</span>
+          <span class="news-cat" style="background:#2980b9;">進捗報告</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">試験点灯～十輪寺～</div>
+          <div class="news-title">試験点灯～十輪寺～</div>
           <div class="news-text">11/11 十輪寺様のライトアップツアーの試験点灯に行ってきた上司より当日の様子が届きました！<br><br>京都はまだまだ紅葉の最盛期には早く、青紅葉がきれいな状態です。<br>例年ツアー開催時期には綺麗に色づいていますので今年も鮮やか紅葉の赤をお届けできるのではないかと思います！<br><br>ツアーご参加お待ちしております！</div>
           <div class="news-photos" style="grid-template-columns:repeat(3,1fr);"><img src="261111_jurinji_lightup_kouyou.jpg" alt="試験点灯～十輪寺～"><img src="261111_jurinji_lightup.jpg" alt="試験点灯～十輪寺～"><img src="261111_jurinji_lightup_under.jpg" alt="試験点灯～十輪寺～"></div>
         </div>
@@ -819,10 +840,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-11-02</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#27ae60;color:#fff;">完成！</span>
+          <span class="news-cat" style="background:#27ae60;">完成！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">祇園祭との繋がり</div>
+          <div class="news-title">祇園祭との繋がり</div>
           <div class="news-text">新たなツアーの販売が始まっています！<br><br>上司が持ち込んできた本ツアーで鑑賞する「丹波八坂太鼓」の演奏は、丹波八坂太鼓保存会さんの年間の活動の一つなのですが、調べてみるとなかなか興味深いです…！<br>その最たるは祇園祭との関わりで、ここ数年は祇園祭の中でも大変重要な神事である還幸祭の要所要所で演奏を担当されているとのこと。<br>もちろん演奏そのものも「凄い迫力だけどユーモラスでもあり、とにかく一度見た方がいい」ということです。<br>京都の紅葉にはまだ少し早いこのシーズンのお出掛け候補に、是非ご検討ください！</div>
           <div class="news-photos" style="grid-template-columns:repeat(1,1fr);"><img src="taikohozonkai.webp" alt="祇園祭との繋がり"></div>
         </div>
@@ -834,10 +855,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-10-28</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#e67e22;color:#fff;">企画のたまご</span>
+          <span class="news-cat" style="background:#e67e22;">企画のたまご</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">美味しいものとツアー造成</div>
+          <div class="news-title">美味しいものとツアー造成</div>
           <div class="news-text">先日【市川團十郎特別公演　送迎＆お弁当付き観劇タクシープラン】にて提供されたお弁当が何処のお弁当かというお問い合わせをいただきました。<br><br>ホームページにも載せていない情報でしたのでここでこっそりご紹介。<br>※当該店舗は通常はお弁当の販売を行っておられません。<br><br>「洋食かるみあ」という南座のすぐ近くの洋食屋さんで、今回はMKのツアーの為に特別にお弁当をご提供いただきました。<br>このほかにもおいしいものを食べに行けるツアーを造成してほしいというお声をいくつかいただいております。<br>今後のツアーに活かしていきたいな、と感じております！</div>
           <div class="news-photos" style="grid-template-columns:repeat(1,1fr);"><img src="karumia_obentou.jpg" alt="美味しいものとツアー造成"></div>
         </div>
@@ -849,10 +870,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-10-16</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#2980b9;color:#fff;">進捗報告</span>
+          <span class="news-cat" style="background:#2980b9;">進捗報告</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">準備の裏側をこっそりご紹介</div>
+          <div class="news-title">準備の裏側をこっそりご紹介</div>
           <div class="news-text">新たな試みとして開催する梵字ライトアップ着々と準備が進んでいます！<br><br>ご住職自ら手書きで梵字の凧をご用意されている様子です。<br>習字は中学校以来やることがなくなった担当者としては達筆な文字のひとつひとつに感動するばかりです。<br><br>当日は講話もいただけるとのこと。<br>この機会にぜひ、和の共演を楽しんでみてはいかがでしょうか。</div>
           <div class="news-photos" style="grid-template-columns:repeat(3,1fr);"><img src="jurinji_lightup_prepare_shuuji_table.jpg" alt="準備の裏側をこっそりご紹介"><img src="jurinji_lightup_prepare_shuuji.jpg" alt="準備の裏側をこっそりご紹介"><img src="jurinji_lightup_prepare_husuma.jpg" alt="準備の裏側をこっそりご紹介"></div>
         </div>
@@ -864,10 +885,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-10-14</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#2980b9;color:#fff;">進捗報告</span>
+          <span class="news-cat" style="background:#2980b9;">進捗報告</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">恵みの雨とおいしい秋</div>
+          <div class="news-title">恵みの雨とおいしい秋</div>
           <div class="news-text">今日は上司よりメッセージをいただきました✨<br>担当者名は小粋なニックネームにしてくれとのことで頭を悩ませています…。<br>次回までの宿題ということにします！<br><br>さきほど、担当者が毎年楽しみにしている黒豆枝豆「新丹波黒」の収穫体験ツアーでお世話になる京丹波の生産者さまから連絡がありました。<br>「今年は秋に雨が多かったので育ちがよくて、いい感じになってきてるよ～」とのこと！<br>年々人気が増しているためツアー設定日は団体客の受け入れもされるそうですが、ちゃんとMKトラベル枠を確保して下さってます。<br>当日は私も畑に先乗りしている予定です。<br>今から楽しみです。</div>
           
         </div>
@@ -879,10 +900,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-10-06</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#c0392b;color:#fff;">New！</span>
+          <span class="news-cat" style="background:#c0392b;">New！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">ディープな京都を発信したい！</div>
+          <div class="news-title">ディープな京都を発信したい！</div>
           <div class="news-text">私達の部署で切っても切れない質問は数多くありますが、<br>その中でもやはり多いのは「穴場の紅葉のスポットはありませんか？」です。<br><br>ドライバーだったり、観光協会様だったり沢山の情報源から紅葉状況を確認しますが<br>以前は穴場と呼ばれていた場所がもはや定番になっている場所も数知れず…。<br><br>さて何を紹介しようかといつも悩んでいます。<br><br>そんな中でもまだまだ知られていないはずという紅葉スポットを去年の紅葉の写真とともにご紹介。<br><br>MKでは数年前からツアーに登場している十輪寺。<br>今年はライトアップツアーの販売を開始しました。<br><br>新たな試みにも挑戦していますので皆様ぜひツアーページを覗いてみてください。<br><a href="https://travel.mk-group.co.jp/tourkyoto/juurinji-light2026/" target="_blank" style="display:block;text-align:center;background:#8b7355;color:#fff;border-radius:6px;padding:9px;font-size:13px;font-weight:500;margin:8px 0;text-decoration:none;">【夜間特別拝観】紅葉の十輪寺へ♪ご住職の講話と梵字が彩る、特別な秋の夜</a></div>
           <div class="news-photos" style="grid-template-columns:repeat(3,1fr);"><img src="zyuurinji_waku_20251129_kimuramg.jpg" alt="ディープな京都を発信したい！"><img src="zyuurinji_gurade_20251129_kimuramg.jpg" alt="ディープな京都を発信したい！"><img src="zyuurinji_20251129_kimuramg.jpg" alt="ディープな京都を発信したい！"><img src="zyuurinji_ityou_20251129_kimuramg.jpg" alt="ディープな京都を発信したい！"></div>
         </div>
@@ -894,10 +915,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-09-24</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#c0392b;color:#fff;">New！</span>
+          <span class="news-cat" style="background:#c0392b;">New！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">紅葉のお問合せ増えてます！</div>
+          <div class="news-title">紅葉のお問合せ増えてます！</div>
           <div class="news-text">シルバーウィークが終了し、皆様日々の生活に戻っておられる頃でしょうか…。<br><br>さてさて、いよいよ涼しさを感じる日々も増え、秋の行楽シーズンが到来を感じております。<br>ありがたいことに毎日電話やメールで沢山のご予約やお問い合わせを頂いており、特に紅葉については皆様も楽しみにしている所ではないかと思います！<br><br>弊社でも秋の紅葉ツアーの販売がスタートしております！<br>本日紅葉ツアーをピックアップして掲載するスペースを新たに設置いたしました！<br><br>皆様のご予定作成の参考になれば良いな、と思います。</div>
           
         </div>
@@ -909,10 +930,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-09-19</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#27ae60;color:#fff;">完成！</span>
+          <span class="news-cat" style="background:#27ae60;">完成！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">秋の味覚をお持ち帰り！</div>
+          <div class="news-title">秋の味覚をお持ち帰り！</div>
           <div class="news-text">京丹波町下山・尾長野地域には、京都・八坂神社の御分社である「尾長野八坂神社」があります。MKでは、田植えツアーなどでもいつもお世話になっている地域です。<br><br>さて、そんな尾長野地域で、「幻の枝豆」を収穫して、ご自宅にお持ち帰りいただけるツアーが販売開始となりました！<br><br>□実りの秋、丹波へ。～「新丹波黒」収穫体験と丹波の味覚を楽しむ小さな旅～□<br><a href="https://travel.mk-group.co.jp/tourkyoto/kyotanba-kuromame2026/" target="_blank" style="display:block;text-align:center;background:#8b7355;color:#fff;border-radius:6px;padding:9px;font-size:13px;font-weight:500;margin:8px 0;text-decoration:none;">実りの秋、丹波へ。～「新丹波黒」収穫体験と丹波の味覚を楽しむ小さな旅～</a><br><br>京都丹波の「新丹波黒」は、大粒でシワが少なく、煮炊きしても煮崩れしにくいのが特徴です。<br>黒豆と聞くと、お正月に食べる黒豆を思い浮かべる方が多いかもしれません。<br>でも実は、秋の黒豆は枝豆として楽しむことができるんです！<br><br>黒豆になる前の、ほんの短い期間だけ味わえる特別な枝豆。<br>その希少性から「幻の枝豆」とも呼ばれています。<br><br>本ツアーでは、そんな「新丹波黒」の収穫を実際に体験していただきます！<br><br>さらに、収穫した枝豆はご自宅にお持ち帰りいただけます。<br><br>こちらは、実際に弊社スタッフが「焼き枝豆」にして楽しんでいる様子。<br>香ばしく焼いた枝豆に、ぱらっと塩を振るだけでも、豆本来の甘みと旨みが引き立って絶品です！<br><br>もちろん、塩ゆでや炊き込みご飯など、楽しみ方はさまざま。<br><br>ぜひ皆様も、秋の京丹波でしか味わえない「幻の枝豆」を収穫して、ご自宅でも丹波の秋の味覚をお楽しみください！<br><br>皆様のご参加をお待ちしております！<br><br>過去の関連ツアーはこちら↓↓<br><br>□京丹波町巡り 日帰りツアー（過去ツアーのため募集終了）□<br><a href="https://travel.mk-group.co.jp/tourkyoto/yasaka-taue_kyotanba/" target="_blank" style="display:block;text-align:center;background:#8b7355;color:#fff;border-radius:6px;padding:9px;font-size:13px;font-weight:500;margin:8px 0;text-decoration:none;">【募集終了】京丹波町巡り 日帰りツアー</a></div>
           <div class="news-photos" style="grid-template-columns:repeat(1,1fr);"><img src="yakiedamame_muraimg.jpg" alt="秋の味覚をお持ち帰り！"></div>
         </div>
@@ -924,10 +945,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-09-17</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#e67e22;color:#fff;">企画のたまご</span>
+          <span class="news-cat" style="background:#e67e22;">企画のたまご</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">秋の訪れを感じて</div>
+          <div class="news-title">秋の訪れを感じて</div>
           <div class="news-text">新たなツアーの企画のため今熊野観音寺様にお邪魔してきました。<br><br>今熊野観音寺は観光寺院ではなく、信仰寺院として信徒の方が静かに参拝されています。<br>魅力的な空間で静寂に浸っていると、紅葉が色づき始めているのが見えました。<br><br>境内には紅葉が複数の種類が植えられており、今色づき始めている種類は外側から少しずつ赤くなっていくのだとか。<br>ふちどるように外側から紅葉する様子から「ふちどり紅葉」と呼んでいるとのお話を聞いて素敵な言葉を知ったなぁと少し得をしたような気持になりました。<br>太陽光に透かすことで染まった赤色がほんのりピンク色に色づいて見えるそうで撮影してみましたがなかなかうまくいかず…。<br>天気が良い時に再度チャレンジしたいものです。<br><br>本堂の側にある閑坐の壁には境内の紅葉をかたどった装飾も施されているとのこと。<br><br>近づく秋の気配にときめきながら、ツアーの準備を進めております！</div>
           <div class="news-photos" style="grid-template-columns:repeat(2,1fr);"><img src="imakumano_futidorimomiji.jpg" alt="秋の訪れを感じて"><img src="imakumano_futidorimomiji.kabe.jpg" alt="秋の訪れを感じて"></div>
         </div>
@@ -939,10 +960,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-09-15</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#27ae60;color:#fff;">完成！</span>
+          <span class="news-cat" style="background:#27ae60;">完成！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">できれば秘密にしておきたい、とっておきの場所へ</div>
+          <div class="news-title">できれば秘密にしておきたい、とっておきの場所へ</div>
           <div class="news-text">先月初頭にSHOよりご案内していた京町家文化空間シズハモとのコラボツアーが販売開始いたしました！<br>タクシー送迎付きでプライベート空間での茶道体験を行っていただけるツアーとなっております！<br>ご家族と、ご友人と、少人数での特別な時間を過ごしていただける、そんなツアーを目指しました。<br><br>今後バージョンアップを重ねてお食事つきのツアーや華道体験もオプションとして追加していく予定となっています。<br><br>↓ツアー詳細はこちら↓<br><a href="https://travel.mk-group.co.jp/tourkyoto/sadou-2026/" target="_blank" style="display:block;text-align:center;background:#8b7355;color:#fff;border-radius:6px;padding:9px;font-size:13px;font-weight:500;margin:8px 0;text-decoration:none;">自分で点てるから、もっと思い出に残る。京町屋 茶道体験ツアー</a><br><br>まだまだじめじめと湿気の多い日々が続いています。<br>皆様ご自愛くださいませ。</div>
           
         </div>
@@ -954,10 +975,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-09-09</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#2980b9;color:#fff;">進捗報告</span>
+          <span class="news-cat" style="background:#2980b9;">進捗報告</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">試食会をしてきました！</div>
+          <div class="news-title">試食会をしてきました！</div>
           <div class="news-text">9/8　亀岡エリアで秋のツアーの下見・昼食の試食会を行ってきました！<br>あいにくの雨模様もあり道中は深い霧に包まれ幻想的な風景に遭遇することも。<br><br>亀岡市内の視察の後、亀岡の老舗「御料理 玉川楼」でいよいよお楽しみの試食会です！<br><br>担当者3人分でテーブルがいっぱいになるくらいのボリュームと細かな技術が冴えわたる食事の数々…！<br>ツアーページに掲載するための写真素材の撮影と分かっているのに箸をとったらそのまま口に運びたくなる彩りに我慢を強いられていました。<br><br>先附からと一口食べれば繊細な味付けに心を奪われ、炊き合わせも一つ一つが丁寧に調理されていることを伺える美味しさでした。<br>茶碗蒸しも定番の具材だけでなく色々入っていたのですが担当者が和食をあまり作らないので判別できず…。<br>後日お品書きを頂けるとのことなのでまた詳細をご報告したいと思います！<br><br>今回の玉川楼が行程に含まれているツアーは既に販売が開始されています！<br>普段非公開の寺社の解説付きの紅葉のツアーです！老舗の伝統が息づくお料理を是非皆様もご賞味ください！<br><br>京都観光タクシーツアー<br>紅葉の亀岡、心ほどける秋旅。法常寺で出会う、特別なひととき<br><a href="https://travel.mk-group.co.jp/tourkyoto/kameoka-momiji2026/" target="_blank" style="display:block;text-align:center;background:#8b7355;color:#fff;border-radius:6px;padding:9px;font-size:13px;font-weight:500;margin:8px 0;text-decoration:none;">紅葉の亀岡、心ほどける秋旅。法常寺で出会う、特別なひととき</a></div>
           <div class="news-photos" style="grid-template-columns:repeat(3,1fr);"><img src="260908_tamakawarou_zentai.jpg" alt="試食会をしてきました！"><img src="260908_tamakawarou_table.jpg" alt="試食会をしてきました！"><img src="260908_tamakawarou_sakiduke.jpg" alt="試食会をしてきました！"><img src="260908_tamakawarou_hassun.jpg" alt="試食会をしてきました！"></div>
         </div>
@@ -969,10 +990,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-09-04</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#c0392b;color:#fff;">New！</span>
+          <span class="news-cat" style="background:#c0392b;">New！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">新たな機能を追加しました！</div>
+          <div class="news-title">新たな機能を追加しました！</div>
           <div class="news-text">目下ホームページ制作勉強中の担当者です。<br>このホームページが稼働して3ヶ月ほど経ちました。<br>何もわからなかった頃に比べるとホームページの構造や、エラーが起こった時の解決策を少しずつ見出せるようになってきました。<br><br>さて、そんな中で新たな機能の追加のお知らせです。<br>このツアー気になるな、でもツアーがいっぱいあってどこにあったか分からなくなった…。<br>そんなお悩みを解決すべく各ツアーにお気に入りボタンを設置しました！<br><br>ツアーカードの ♡ ボタンを押すと保存でき、次回訪問時も記録が残っています。<br>※ 保存先はお使いの端末・ブラウザになるため、スマホで保存した内容はPCでは表示されません。<br><br>これがあればツアーを探しやすくなること間違いなし？！ ぜひご活用ください！</div>
           
         </div>
@@ -984,10 +1005,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-09-02</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#2980b9;color:#fff;">進捗報告</span>
+          <span class="news-cat" style="background:#2980b9;">進捗報告</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">夜に浮かぶ紅葉</div>
+          <div class="news-title">夜に浮かぶ紅葉</div>
           <div class="news-text">まだまだ暑い日が続いていますね。<br>先程月初の作業を同僚に促され9月に入ったことを思い知った担当者です。<br>間もなく販売が開始となるツアーについて昨年の準備中の写真をチラ見せ。<br>紅葉のライトアップツアーを予定しております。<br>京都といえばやはり紅葉でしょうか。夜の観光も送迎付きなら安心ですよね。</div>
           <div class="news-photos" style="grid-template-columns:repeat(3,1fr);"><img src="houjouji_iriguti.jpg" alt="夜に浮かぶ紅葉"><img src="houjouji_ishikabe.jpg" alt="夜に浮かぶ紅葉"><img src="houjouji_light.jpg" alt="夜に浮かぶ紅葉"><img src="houjouji_niwa.jpg" alt="夜に浮かぶ紅葉"></div>
         </div>
@@ -999,10 +1020,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-08-20</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#c0392b;color:#fff;">New！</span>
+          <span class="news-cat" style="background:#c0392b;">New！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">果たして需要はいかほどでしょうか。</div>
+          <div class="news-title">果たして需要はいかほどでしょうか。</div>
           <div class="news-text">ドライバーとともに行くツアーを現在企画中です。<br><br>7/30開催のツアーで「ドライバーのファンになった」という嬉しいお声を頂戴し、<br>あの時の乗務員と行くツアー！のようなものを企画しようとしています。<br>バスツアーではないので乗務員との距離の近いご案内も魅力のひとつになりえるのでは…<br>よりおもてなしの精神が試される重大企画です…！<br><br>皆様にお届けできるよう精一杯計画しております！</div>
           
         </div>
@@ -1014,10 +1035,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-08-16</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#27ae60;color:#fff;">完成！</span>
+          <span class="news-cat" style="background:#27ae60;">完成！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">彩り豊かに、風に舞う風車</div>
+          <div class="news-title">彩り豊かに、風に舞う風車</div>
           <div class="news-text">新たに販売を開始した「風・水・音に癒される 綾部納涼紀行」ツアーでお邪魔する東光院様に、上司が見学に訪れた際の写真が送られてきました。<br><br>ホームページに掲載している、格子窓の中で風車がくるくると回る情景も美しいのですが、ホームページではご紹介しきれていない素敵な風景が写っていましたので、皆様にもお裾分けを。<br><br>「風鈴まつり」の名のとおり、風鈴ももちろん美しいのですが、特に目を引いたのが色とりどりの風車の装飾です。<br><br>綾部の風に吹かれてカラカラと回る風車が、訪れる人に涼を感じさせてくれます。<br><br>そういえば、風車を目にする機会も、いつの間にか少なくなったな……。<br>そんなことをふと思いながら、少し物思いにふけってしまう、そんな素敵な写真でした。</div>
           <div class="news-photos" style="grid-template-columns:repeat(3,1fr);"><img src="20260813_toukouin_kazagurumayane.jpg" alt="彩り豊かに、風に舞う風車"><img src="20260813_toukouin_kazagurumatunnel.jpg" alt="彩り豊かに、風に舞う風車"><img src="20260813_toukouin_kazaguruma.jpg" alt="彩り豊かに、風に舞う風車"><img src="20260813_toukouin_huurin.jpg" alt="彩り豊かに、風に舞う風車"></div>
         </div>
@@ -1029,10 +1050,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-08-14</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#2980b9;color:#fff;">進捗報告</span>
+          <span class="news-cat" style="background:#2980b9;">進捗報告</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">生まれたばかりの可愛いが詰まったその名もぬいぐるみ神社</div>
+          <div class="news-title">生まれたばかりの可愛いが詰まったその名もぬいぐるみ神社</div>
           <div class="news-text">美山の地にできたばかりの神社があるらしい。<br><br>そんな話が私達のもとへ届きました。<br><br>いざ訪問してみるとなんとも可愛らしいご本殿に手水舎、ぬいたちが狛犬も勤めています。<br>さらにさらに窓もクマさん、屋根は洋風の茅葺、ぬいたち用のミニサイズの椅子や鳥居…。<br>担当者も仕事を忘れて思わず「可愛い」とこぼしてしまうほどでした。<br><br>お話を伺うと創建時には御分霊を遷す儀式もしっかりされた立派な神社とのこと。<br>神社が新しく創建されることがある、そんなことを知らずにいましたが、生まれたばかりの神社の姿に驚きを隠せずにいました。<br><br>もうすぐ1歳の誕生日を迎える可愛い境内で皆様のかわいいぬいちゃん達と一緒に過ごせるツアーがまもなく販売されます！</div>
           <div class="news-photos" style="grid-template-columns:repeat(3,1fr);"><img src="2026731_nuigurumijinja_gosyuin.jpg" alt="生まれたばかりの可愛いが詰まったその名もぬいぐるみ神社"><img src="2026731_nuigurumijinja_mado.jpg" alt="生まれたばかりの可愛いが詰まったその名もぬいぐるみ神社"><img src="2026731_nuigurumijinja_syamusyo.jpg" alt="生まれたばかりの可愛いが詰まったその名もぬいぐるみ神社"><img src="2026731_nuigurumijinja_tyouzu.jpg" alt="生まれたばかりの可愛いが詰まったその名もぬいぐるみ神社"></div>
         </div>
@@ -1044,10 +1065,10 @@
             <div class="news-author">SHO</div>
             <div class="news-dt">2026-08-05</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#e67e22;color:#fff;">企画のたまご</span>
+          <span class="news-cat" style="background:#e67e22;">企画のたまご</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">とても魅力的な施設でした</div>
+          <div class="news-title">とても魅力的な施設でした</div>
           <div class="news-text">先日、伏見区にある「京町家文化空間シズハモ」を訪問いたしました。こちらの施設では、京都市指定の重要京町家ならではの空間で、茶道体験や写真撮影などを楽しむことができます。<br> <br>今回、私自身も実際に茶道体験をさせていただきました。<br>室内は本格的な茶室となっており、歴史ある京町家ならではの落ち着いた雰囲気が広がっています。<br>静かな空間の中で、お茶の香りや季節のしつらえを感じながら、ゆったりとした時間を過ごすことができました。<br> <br>また、本格的な茶道教室のように細かな作法を学ぶのではなく、スタッフの方が分かりやすく説明してくださるため、<br>難しい所作を気にすることなく、初めての方でも気軽に茶道文化を体験できます。<br> <br>京都にはさまざまな文化体験がありますが、シズハモは「本格的でありながら、気軽に楽しめる」という点が魅力だと感じました。<br>さらに、茶道体験だけでなく、歴史ある京町家の空間そのものを楽しめることも、京都ならではの特別な体験につながると感じています。<br> <br>現在、今回の体験を活かし、京都ならではの文化や空間を気軽に楽しんでいただけるツアーを企画中です。<br>多くのお客様に京都の魅力を感じていただけるツアーとなるよう、内容を検討してまいります。</div>
           <div class="news-photos" style="grid-template-columns:repeat(3,1fr);"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/sizuhamo1.jpg" alt="とても魅力的な施設でした"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/sizuhamo2.JPG" alt="とても魅力的な施設でした"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/sizuhamo3.jpg" alt="とても魅力的な施設でした"></div>
         </div>
@@ -1059,10 +1080,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-07-28</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#27ae60;color:#fff;">完成！</span>
+          <span class="news-cat" style="background:#27ae60;">完成！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">時代劇の聖地巡礼！</div>
+          <div class="news-title">時代劇の聖地巡礼！</div>
           <div class="news-text">プレスリリースが始まっている時代劇ツアーで訪れる場所を一つご紹介！<br>こちらの写真どこの写真かわかりますか…？<br>そう、大覚寺大沢池周辺の写真です。<br>水戸黄門、暴れん坊将軍、必殺仕事人など数々の有名時代劇に登場する大覚寺…。<br>以前刀剣ツアーでご一緒させて頂く機会があり、弊社のではないですがジャンボタクシーが明智門に引っかかってしまったことがあるというちょっと怖い話を伺ったことがあります。<br>懐かしいなと思うと同時にまた弊社ツアーでご一緒させて頂ける機会があったことを嬉しく思います。</div>
           <div class="news-photos" style="grid-template-columns:repeat(2,1fr);"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/oosawaike_torii.jpeg" alt="時代劇の聖地巡礼！"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/oosakaike_tatemono.jpeg" alt="時代劇の聖地巡礼！"></div>
         </div>
@@ -1074,10 +1095,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-07-21</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#2980b9;color:#fff;">進捗報告</span>
+          <span class="news-cat" style="background:#2980b9;">進捗報告</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">神秘を肌で感じるパワースポット</div>
+          <div class="news-title">神秘を肌で感じるパワースポット</div>
           <div class="news-text">知る人ぞ知る、まさに迷い込んでしまったかのような道を進み、鉄の門を開けてたどり着いた神秘的な空間。<br>賀茂神社はそんな杉林のただなかに静かにたたずんでいました。<br>そびえる石の鳥居とまっすぐに続く石段はところどころ苔むしています。<br>途中担当者が微かに動く影を見つけると石段を横切っていく小さなサワガニとも遭遇しました。<br>同じ世界であるはずなのに市内中心部からはまさに切り離されたかのような不思議な体験が出来る今となっては貴重な場所。<br>皆様にご案内できるようなツアーの種にならないか、現在模索中です！</div>
           <div class="news-photos" style="grid-template-columns:repeat(3,1fr);"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/260625%20kamojinja%20torii.jpg" alt="神秘を肌で感じるパワースポット"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/260625%20kamojinja%20kani.jpg" alt="神秘を肌で感じるパワースポット"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/260625%20kamojinja%20kaidan.jpg" alt="神秘を肌で感じるパワースポット"></div>
         </div>
@@ -1089,10 +1110,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-07-14</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#e67e22;color:#fff;">企画のたまご</span>
+          <span class="news-cat" style="background:#e67e22;">企画のたまご</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">暑すぎる…</div>
+          <div class="news-title">暑すぎる…</div>
           <div class="news-text">7月初旬までは「今年は涼しいかも」なんて期待をしておりましたが、いきなり気温35度を超える暑い日が続き、祇園祭の前祭の日程は気温40度を超えるなんてニュースまで飛び込んできています。<br>このままでは暑さに負けてしまいそう…皆様になんとか涼を提供したい、そんな思いで新機能実装しました！<br>なんと今まで文字+写真だった本ページですが、一部音声をお届けできるようになりました！<br>写真と音声で今回はとある場所の静かなせせらぎをお届けします。<br>京都市内と比較しても2～3℃も低い避暑地からの情景とともに皆様の耳から涼しくしていけたらと思います。<br>ちなみに弊社スタッフが現地で録音した音声ですので、途中車両扉の開閉音が入っています…。<br>詳細な訪問の記録はまた後日お届けいたします！</div>
           <div style="margin-top:8px;" id="ss-wrap-012"><div style="font-size:11px;color:#8b7355;background:#f5f0e8;padding:5px 10px;border-radius:6px;display:inline-block;cursor:pointer;margin-bottom:6px;" onclick="startSlideshow('012',[&quot;https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/kamojinja_asmr.png&quot;],'https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/kamojinja_onsei.mp3','川のせせらぎ（賀茂神社）')">▶ 🎵 川のせせらぎ（賀茂神社）</div><div class="news-photos" style="grid-template-columns:repeat(3,1fr);"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/kamojinja_asmr.png" alt="暑すぎる…"></div></div>
         </div>
@@ -1104,10 +1125,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-07-13</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#e67e22;color:#fff;">企画のたまご</span>
+          <span class="news-cat" style="background:#e67e22;">企画のたまご</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">今は昔</div>
+          <div class="news-title">今は昔</div>
           <div class="news-text">整えられた石畳の参道を進んだ先に構えられた山國神社。<br>大堰川のせせらぎも心地よく、京都の自然200選に選ばれたのも納得の自然を感じます。<br>石鳥居を潜ったすぐ右手側に「神饌所」の文字を見つけ思わず撮影。<br>担当者は実は大学生の頃とある老舗の鰻屋さんで1年ほどアルバイトをしていました。<br>その老舗さんは本店のある地域の神社に毎年お正月に神饌を供えているという話を聞いたことがあり、謎の親近感で撮影しました。<br>こういった場所って中を覗いてはいけないものと思いつついけないと言われるとより一層中が見たくなり、限定公開してもらえたりしないのかな…とついつい考えてしまいました。</div>
           <div class="news-photos" style="grid-template-columns:repeat(2,1fr);"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/260625%20yamakunijinja%20honden.jpg" alt="今は昔"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/260625%20yamakunijinja%20shinsensyo.jpg" alt="今は昔"></div>
         </div>
@@ -1119,10 +1140,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-07-09</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#e67e22;color:#fff;">企画のたまご</span>
+          <span class="news-cat" style="background:#e67e22;">企画のたまご</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">紫陽花、良いですよね！</div>
+          <div class="news-title">紫陽花、良いですよね！</div>
           <div class="news-text">先週末宝泉寺の花宝苑にお邪魔してきました。<br>紫陽花の本数だけでなく種類も豊富で紫陽花好きな担当者は心躍って写真を撮って、撮って、撮って…。<br>あっという間に時間が過ぎてしまいました。<br>周辺は限界集落になってしまっているという事もあってか15000株も贅沢に植えられた紫陽花をほぼ貸切状態で観賞することが可能でした。<br>ぽつぽつと傘をたたく小雨も風情があってこれがまた大変良かったです。<br>来年にはこちらを訪問できるツアーを企画できればいいな、と思っています。</div>
           <div class="news-photos" style="grid-template-columns:repeat(3,1fr);"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/260625%20housenji%20iriguchi.jpg" alt="紫陽花、良いですよね！"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/260625%20housenji%20akaihashi.jpg" alt="紫陽花、良いですよね！"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/260625%20housenji%20hanamizugame.jpg" alt="紫陽花、良いですよね！"></div>
         </div>
@@ -1134,10 +1155,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-07-06</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#2980b9;color:#fff;">進捗報告</span>
+          <span class="news-cat" style="background:#2980b9;">進捗報告</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">バックヤードツアー</div>
+          <div class="news-title">バックヤードツアー</div>
           <div class="news-text">時代劇で良く知られる太秦映画村様より写真を頂きました。<br>ツアー販売ホームページには掲載できなかったものの普段見れない貴重なお写真を頂いたのでせっかくだからとこちらで公開！<br>手前の岩もつくりもののの張りぼてとのことですが本物にしか見えなくて驚かされてしまいました。<br>普段見れない景色！皆様ツアー参加はいかがでしょうか？</div>
           <div class="news-photos" style="grid-template-columns:repeat(1,1fr);"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/eigamura0115-0040_re.jpg" alt="バックヤードツアー"></div>
         </div>
@@ -1149,10 +1170,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-06-26</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#c0392b;color:#fff;">New！</span>
+          <span class="news-cat" style="background:#c0392b;">New！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">旅とも手帳手引</div>
+          <div class="news-title">旅とも手帳手引</div>
           <div class="news-text">日々このホームページとにらめっこを繰り返しているとついつい見慣れてしまって皆様にホームページの使い方をお伝えできていない事を忘れておりました。<br>皆様にご覧いただきやすいように少しずつ改善を加えていますが、是非ごゆっくりご覧ください。<br>・造成日記<br>　スタッフが日々営業に赴いたご報告や小さな発見をお伝えしていきます。<br>　また、小さな発見から少しずつツアーとして出来上がっていく様子もお伝えしていく予定です。<br>　ツアーレポートには当日の様子も掲載していきますのでお楽しみに！<br>・季節・テーマ<br>　京都の魅力は王道だけじゃない！をテーマに季節それぞれの魅力をドライバーまたはスタッフ撮影の写真の数々でご紹介していきます。<br>　少しずつコンテンツが増えていきますので時々覗いてみて下さい。　<br>・過去のツアー<br>　MKトラベルで今まで催行したツアーを掲載しています。<br>　もう一度やりたいツアーも沢山あります！再販売をお待ちください！<br>・催行カレンダー<br>　現在販売されているツアーの予定、催行状況が一目でわかる！？カレンダーです。<br>　日にちタップすると猫の肉球が出てくるのがホームページ作成者のこだわりです。<br>　ちなみに犬派です（？）<br>・直近の催行状況<br>　これから催行するツアーのうち近い日程の5つのツアーが表示されます。<br>・募集中のツアー<br>　タクシーツアーの一覧が掲載されています。<br>・当日の様子<br>　造成日記のツアーレポートの全てを記載しています。<br>・SNS<br>　弊社の各SNSへのリンク集です。<br>・マイページ<br>　既にご予約を頂いたツアーの取消・変更などが行えます。</div>
           
         </div>
@@ -1164,10 +1185,10 @@
             <div class="news-author">RYUTARO</div>
             <div class="news-dt">2026-06-22</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#c0392b;color:#fff;">New！</span>
+          <span class="news-cat" style="background:#c0392b;">New！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">中の人2号です</div>
+          <div class="news-title">中の人2号です</div>
           <div class="news-text">はじめまして！<br>平素よりMKタクシーをご利用いただきありがとうございます。<br>大好評(？)だったホテル様向けのHPでも一緒にやってきた上司と再び、このHPを担当させて頂きます。<br>いつもお世話になっているお客様だけに少しだけ特別な情報をお届けしますので、どうぞよろしくお願いいたします！</div>
           
         </div>
@@ -1179,10 +1200,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-06-22</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#c0392b;color:#fff;">New！</span>
+          <span class="news-cat" style="background:#c0392b;">New！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">仲間が増えました</div>
+          <div class="news-title">仲間が増えました</div>
           <div class="news-text">ホームページ更新作業にあたり一人では心もとないということで更新担当を1人新たに勧誘しました。<br>名前はRYUTARO。部署のエンターテイナーです。<br>より楽しい記事を展開してくれると思います！</div>
           
         </div>
@@ -1194,10 +1215,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-06-19</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#27ae60;color:#fff;">完成！</span>
+          <span class="news-cat" style="background:#27ae60;">完成！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">いざ秘境へ！</div>
+          <div class="news-title">いざ秘境へ！</div>
           <div class="news-text">先日の訪問を経て、ツアー担当が行程を組みとうとうツアーが完成しました！<br>日本の原風景が残る「美山かやぶきの里」ですが、魅力がかなり広まっていてすでにずいぶんと観光地化が進んでいます。<br>今回はまだ知られていない新たな秘境をご案内できるツアーとなっています！<br>ツアーだけで行ける特別な空間、是非楽しんでいただければと思います！<br>↓↓ツアー詳細はこちら！↓↓<br>|<a href="https://travel.mk-group.co.jp/tourkyoto/miyama-ishida/" target="_blank" style="display:block;border:1px solid #d0c4b0;border-radius:8px;padding:10px 14px;margin:8px 0;text-decoration:none;background:#faf8f5;"><div style="font-size:13px;font-weight:500;color:#3c2e1e;line-height:1.5;">美山を守る人々に出会う旅～かやぶきの里の景観を未来へつなぐ物語～</div><div style="font-size:11px;color:#8b7355;margin-top:4px;">詳細をみる →</div></a></div>
           
         </div>
@@ -1209,10 +1230,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-06-16</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#c0392b;color:#fff;">New！</span>
+          <span class="news-cat" style="background:#c0392b;">New！</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">担当よりご挨拶</div>
+          <div class="news-title">担当よりご挨拶</div>
           <div class="news-text">はじめまして！<br>MKトラベルをご利用いただいたみなさまにもっとDeepな京都を！<br>そんな思いで新たにホームページがスタートしました。<br>初めてのことだらけ、ぴかぴかのたまごからスタートします！<br>こんなことがしたいな、という企画のたまごからひよこの成長記録のように新しい企画ツアーの進捗状況や当日のツアーの魅力をドライバーからおすそ分けしてもらったり。<br>いろいろなツアーの様子をみなさまにお届けしたいと思っています。<br>これからどうぞよろしくお願いします！</div>
           
         </div>
@@ -1224,10 +1245,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-06-02</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#2980b9;color:#fff;">進捗報告</span>
+          <span class="news-cat" style="background:#2980b9;">進捗報告</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">あいにくの天気の中</div>
+          <div class="news-title">あいにくの天気の中</div>
           <div class="news-text">企画のたまご「美山のとある場所」へ行ってまいりました。<br>というわけで今回お邪魔したのは日本最古の農家型住宅「石田家住宅」。<br>この日はアポをとっていた保存会の代表の方が建物の中のや家具のことなど案内してくださいました。<br>時代を感じる家具に「見たことがある」とか「実際に使った事ある」とか果ては今年入社のスタッフが「そもそも知らない」とか！<br>お伺いしたメンバー内でジェネレーションギャップでかなり話が盛り上がりました。<br>歴史ロマンを感じる茅葺屋根住宅。<br>もう間もなくツアーとして公開となります！</div>
           <div class="news-photos" style="grid-template-columns:repeat(3,1fr);"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/20260602_ishidakeanka_HI.jpg" alt="あいにくの天気の中"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/20260602_ishidakedaidokoro_HI.jpg" alt="あいにくの天気の中"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/20260602_ishidaketatami_HI.jpg" alt="あいにくの天気の中"></div>
         </div>
@@ -1239,10 +1260,10 @@
             <div class="news-author">Hiro</div>
             <div class="news-dt">2026-05-24</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:#e67e22;color:#fff;">企画のたまご</span>
+          <span class="news-cat" style="background:#e67e22;">企画のたまご</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">美山のとある場所より</div>
+          <div class="news-title">美山のとある場所より</div>
           <div class="news-text">まだ知られていない秘境を求めて。<br>上司から送信されてきたのは見たことのないかやぶき屋根の住宅。<br>なになに日本最古の農家型住宅…？重要文化財？！<br>見覚えのあるかやぶき屋根よりもさらに低いような…<br>これは気になる…果たしてツアーに出来るでしょうか。</div>
           <div class="news-photos" style="grid-template-columns:repeat(1,1fr);"><img src="https://raw.githubusercontent.com/MKtraveltour/mktraveltour/main/20260524%20ishidake%20kimura.jpg" alt="美山のとある場所より"></div>
         </div>
@@ -1426,7 +1447,7 @@
           <a href="https://travel.mk-group.co.jp/tourkyoto/eto-uma/" target="_blank" class="btn-detail">詳細をみる</a>
         </div>
       </div>
-      <div class="tour-card" data-tags="history exp" data-dates="" data-tour-id="yawata" data-tour-url="https://travel.mk-group.co.jp/tourkyoto/yawata/">
+      <div class="tour-card" data-tags="exp history" data-dates="" data-tour-id="yawata" data-tour-url="https://travel.mk-group.co.jp/tourkyoto/yawata/">
         <div class="tour-img" style="background:#7c6b4a;position:relative;overflow:hidden;">
           <img src="https://cdn.getshifter.co/3bbf0d0cfe366a41e24684c63408bc1c5657b6b2/uploads/2025/02/トップ-1.png" alt="京都・八幡の隠れた名所巡り ～流れ橋と歴史の旅～" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;" onerror="this.style.display='none'">
           <div class="sbadge br" style="z-index:1;">募集中</div>
@@ -1693,9 +1714,31 @@
       if (!e.target.classList.contains('report-viewer-overlay')) return;
     }
     document.getElementById('report-viewer-overlay').classList.remove('show');
-    document.body.style.overflow = '';
+    // 記事のポップアップから開いた場合は、記事のポップアップを開いたままにする
+    var am = document.getElementById('article-modal-overlay');
+    document.body.style.overflow = (am && am.classList.contains('show')) ? 'hidden' : '';
     _rvKey = null;
   }
+
+  // ===== 記事の写真をタップで拡大（レポートビューワーを使う） =====
+  document.addEventListener('click', function(e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    var grid = img.closest('#article-modal-content .news-photos');
+    if (!grid) return;
+    var imgs = Array.prototype.slice.call(grid.querySelectorAll('img'));
+    var post = grid.closest('.news-post');
+    var titleEl = post ? post.querySelector('.news-title') : null;
+    var dateEl  = post ? post.querySelector('.news-dt') : null;
+    REPORT_POPUP['__article'] = {
+      title: titleEl ? titleEl.textContent : (img.alt || ''),
+      page: '',
+      photos: imgs.map(function(i) { return i.src; }),
+      catch: '',
+      shot_date: dateEl ? dateEl.textContent : ''
+    };
+    openReportPopup('__article', Math.max(0, imgs.indexOf(img)));
+  }, true);  // 記事ポップアップ側でクリックの伝わりを止めているため、先に受け取る（capture）
 
   // キーボード操作対応
   document.addEventListener('keydown', function(e) {
@@ -1915,7 +1958,7 @@
     var modal = document.getElementById('article-modal-content');
     modal.innerHTML = '<div style="font-size:14px;font-weight:500;color:#5c4a32;border-left:4px solid #8b7355;padding-left:10px;margin-bottom:14px;">造成日記 一覧</div>';
     posts.forEach(function(p) {
-      var title = p.querySelector('[style*="font-weight:500"]');
+      var title = p.querySelector('.news-title');
       var meta  = p.querySelector('.news-dt');
       var cat   = p.getAttribute('data-category') || '';
       var aid   = p.id ? p.id.replace('article-', '') : null;
@@ -1939,6 +1982,14 @@
     });
     document.getElementById('article-modal-overlay').classList.add('show');
     document.body.style.overflow = 'hidden';
+  }
+
+  // バックナンバーの年月プルダウンを開く／閉じる
+  function toggleBnMonth(el) {
+    var body = el.nextElementSibling;
+    var isOpen = el.classList.contains('open');
+    el.classList.toggle('open', !isOpen);
+    if (body) body.style.display = isOpen ? 'none' : 'block';
   }
 
   function toggleSeason(el) {

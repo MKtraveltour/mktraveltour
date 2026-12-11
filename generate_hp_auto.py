@@ -1189,7 +1189,8 @@ HTML_TEMPLATE = """\
     .article-modal-overlay {{ display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9998;align-items:center;justify-content:center; }}
     .article-modal-overlay.show {{ display:flex; }}
     .article-modal {{ background:#fff;border-radius:12px;max-width:680px;width:90%;max-height:85vh;overflow-y:auto;padding:24px;position:relative; }}
-    .article-modal-close {{ position:absolute;top:12px;right:16px;font-size:20px;cursor:pointer;color:#999; }}
+    .article-modal-close {{ position:absolute;top:8px;right:10px;font-size:24px;line-height:1;padding:6px 8px;cursor:pointer;color:#999; }}
+    #article-modal-content .news-meta {{ padding-right: 34px; }}  /* ✕ボタンとカテゴリが重ならないように */
     .news-body {{ display:flex; gap:14px; align-items:flex-start; }}
     .news-photo {{ flex:0 0 220px; max-width:220px; }}
     .news-photo img {{ width:100%; border-radius:6px; object-fit:cover; height:160px; }}
@@ -1201,10 +1202,30 @@ HTML_TEMPLATE = """\
       .news-photo img {{ height:200px; width:100%; }}
     }}
     .news-meta {{ display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }}
-    .nav-avatar {{ width: 30px; height: 30px; border-radius: 50%; background: #8b7355; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 500; flex-shrink: 0; }}
-    .news-author {{ font-size: 12px; font-weight: 500; color: #5c4a32; }}
-    .news-dt {{ font-size: 11px; color: #999; }}
-    .news-text {{ font-size: 12px; color: #3c2e1e; line-height: 1.6; }}
+    .nav-avatar {{ width: 34px; height: 34px; border-radius: 50%; background: #8b7355; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 500; flex-shrink: 0; }}
+    .news-author {{ font-size: 14px; font-weight: 500; color: #5c4a32; }}
+    .news-dt {{ font-size: 13px; color: #888; }}
+    .news-cat {{ margin-left: auto; font-size: 12px; padding: 3px 10px; border-radius: 10px; color: #fff; }}
+    /* 記事のタイトル・本文（50〜60代でも読みやすい大きさ） */
+    .news-title {{ font-size: 18px; font-weight: 500; color: #3c2e1e; line-height: 1.5; margin: 4px 0 10px; }}
+    .news-text {{ font-size: 16px; color: #3c2e1e; line-height: 1.9; }}
+    .news-text .map-btn {{ font-size: 14px !important; padding: 8px 16px !important; }}
+    /* バックナンバー：年月ごとのプルダウン */
+    .bn-month {{ display:flex; align-items:center; justify-content:space-between; padding:6px 8px 6px 14px; font-size:11px; color:#5c4a32; font-weight:500; cursor:pointer; border-radius:4px; }}
+    .bn-month:hover {{ background:#f0ebe2; }}
+    .bn-month.open {{ background:#f5ede0; color:#8b7355; }}
+    .bn-arrow {{ display:inline-block; margin-right:4px; font-size:10px; transition:transform 0.2s; }}
+    .bn-month.open .bn-arrow {{ transform:rotate(90deg); }}
+    .bn-count {{ font-size:10px; color:#a08c70; font-weight:400; }}
+    .bn-month-body {{ display:none; padding:2px 0 6px; }}
+    .bn-month-sp {{ font-size:13px; padding:8px 10px; border-bottom:1px solid #ede8e0; border-radius:0; }}
+    .bn-month-sp .bn-count {{ font-size:12px; }}
+    /* 記事の写真：タップで拡大 */
+    .news-photos img {{ cursor: zoom-in; }}
+    @media (max-width: 600px) {{
+      .article-modal {{ padding: 20px 16px; width: 94%; }}
+      .news-title {{ font-size: 17px; }}
+    }}
     .news-tag {{ color: #8b7355; font-size: 11px; margin-top: 4px; }}
     .photo-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 20px; }}
     .pt {{ border-radius: 6px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fff; font-weight: 500; cursor: pointer; }}
@@ -1651,9 +1672,31 @@ HTML_TEMPLATE = """\
       if (!e.target.classList.contains('report-viewer-overlay')) return;
     }}
     document.getElementById('report-viewer-overlay').classList.remove('show');
-    document.body.style.overflow = '';
+    // 記事のポップアップから開いた場合は、記事のポップアップを開いたままにする
+    var am = document.getElementById('article-modal-overlay');
+    document.body.style.overflow = (am && am.classList.contains('show')) ? 'hidden' : '';
     _rvKey = null;
   }}
+
+  // ===== 記事の写真をタップで拡大（レポートビューワーを使う） =====
+  document.addEventListener('click', function(e) {{
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    var grid = img.closest('#article-modal-content .news-photos');
+    if (!grid) return;
+    var imgs = Array.prototype.slice.call(grid.querySelectorAll('img'));
+    var post = grid.closest('.news-post');
+    var titleEl = post ? post.querySelector('.news-title') : null;
+    var dateEl  = post ? post.querySelector('.news-dt') : null;
+    REPORT_POPUP['__article'] = {{
+      title: titleEl ? titleEl.textContent : (img.alt || ''),
+      page: '',
+      photos: imgs.map(function(i) {{ return i.src; }}),
+      catch: '',
+      shot_date: dateEl ? dateEl.textContent : ''
+    }};
+    openReportPopup('__article', Math.max(0, imgs.indexOf(img)));
+  }}, true);  // 記事ポップアップ側でクリックの伝わりを止めているため、先に受け取る（capture）
 
   // キーボード操作対応
   document.addEventListener('keydown', function(e) {{
@@ -1873,7 +1916,7 @@ HTML_TEMPLATE = """\
     var modal = document.getElementById('article-modal-content');
     modal.innerHTML = '<div style="font-size:14px;font-weight:500;color:#5c4a32;border-left:4px solid #8b7355;padding-left:10px;margin-bottom:14px;">造成日記 一覧</div>';
     posts.forEach(function(p) {{
-      var title = p.querySelector('[style*="font-weight:500"]');
+      var title = p.querySelector('.news-title');
       var meta  = p.querySelector('.news-dt');
       var cat   = p.getAttribute('data-category') || '';
       var aid   = p.id ? p.id.replace('article-', '') : null;
@@ -1897,6 +1940,14 @@ HTML_TEMPLATE = """\
     }});
     document.getElementById('article-modal-overlay').classList.add('show');
     document.body.style.overflow = 'hidden';
+  }}
+
+  // バックナンバーの年月プルダウンを開く／閉じる
+  function toggleBnMonth(el) {{
+    var body = el.nextElementSibling;
+    var isOpen = el.classList.contains('open');
+    el.classList.toggle('open', !isOpen);
+    if (body) body.style.display = isOpen ? 'none' : 'block';
   }}
 
   function toggleSeason(el) {{
@@ -2323,7 +2374,7 @@ def linkify_article_text(text: str) -> str:
                     label = "📍 地図を開く"
                 pieces.append(before)
                 pieces.append(
-                    f'<a href="{_esc(url, quote=True)}" target="_blank" rel="noopener" '
+                    f'<a class="map-btn" href="{_esc(url, quote=True)}" target="_blank" rel="noopener" '
                     f'onclick="event.stopPropagation();" '
                     f'style="display:inline-block;margin:4px 0;padding:6px 14px;border-radius:999px;'
                     f'background:#8b7355;color:#fff;font-size:12px;text-decoration:none;">{_esc(label)}</a>'
@@ -2551,6 +2602,7 @@ def generate(data_path: Path, output_path: Path, articles_path: Path = None) -> 
     backnumber_links_sp = ""
     from datetime import datetime as _dt, timedelta as _td
     _cutoff = _dt.now() - _td(days=30)
+    _bn_groups = {}  # バックナンバー： {"2026-06": [(PC用リンク, スマホ用リンク), ...]}
     for art in articles:
         aid = art.get("id", "")
         title = art.get("title", "")
@@ -2567,8 +2619,9 @@ def generate(data_path: Path, output_path: Path, articles_path: Path = None) -> 
         badge = f'<span style="font-size:9px;padding:1px 5px;border-radius:8px;background:{cat_color};color:#fff;margin-left:4px;">{cat}</span>'
         all_lnk = f'<a href="#article-{aid}" style="display:flex;align-items:center;justify-content:space-between;padding:4px 8px 4px 14px;font-size:10px;" onclick="scrollToArticle(\'{aid}\')">{title}{badge}</a>'
         if is_backnumber:
-            backnumber_links += lnk
-            backnumber_links_sp += lnk_sp
+            # バックナンバーは年月ごとにまとめる（後でプルダウン形式のHTMLにする）
+            _ym = art.get("date", "")[:7]  # "2026-06"
+            _bn_groups.setdefault(_ym, []).append((lnk, lnk_sp))
         else:
             all_articles_nav += all_lnk
             all_articles_nav_sp += lnk_sp
@@ -2584,6 +2637,30 @@ def generate(data_path: Path, output_path: Path, articles_path: Path = None) -> 
             elif cat == "完成！":
                 done_links += lnk
                 done_links_sp += lnk_sp
+
+    # ===== バックナンバーを年月ごとのプルダウンにまとめる（新しい月が上） =====
+    for _ym in sorted(_bn_groups.keys(), reverse=True):
+        _items = _bn_groups[_ym]
+        try:
+            _y, _m = _ym.split("-")
+            _ym_label = f"{int(_y)}年{int(_m)}月"
+        except ValueError:
+            _ym_label = "日付なし"
+        _pc_links = "".join(i[0] for i in _items)
+        _sp_links = "".join(i[1] for i in _items)
+        backnumber_links += (
+            f'<div class="bn-month" onclick="toggleBnMonth(this)">'
+            f'<span><span class="bn-arrow">▸</span>{_ym_label}</span>'
+            f'<span class="bn-count">{len(_items)}件</span></div>'
+            f'<div class="bn-month-body">{_pc_links}</div>'
+        )
+        backnumber_links_sp += (
+            f'<div class="bn-month bn-month-sp" onclick="toggleBnMonth(this)">'
+            f'<span><span class="bn-arrow">▸</span>{_ym_label}</span>'
+            f'<span class="bn-count">{len(_items)}件</span></div>'
+            f'<div class="bn-month-body">{_sp_links}</div>'
+        )
+
     for art in articles:
         cat = art.get("category", "")
         cat_color = {"New！": "#c0392b", "企画のたまご": "#e67e22", "進捗報告": "#2980b9", "完成！": "#27ae60"}.get(cat, "#8b7355")
@@ -2638,10 +2715,10 @@ def generate(data_path: Path, output_path: Path, articles_path: Path = None) -> 
             <div class="news-author">{art.get("author","")}</div>
             <div class="news-dt">{art.get("date","")}</div>
           </div>
-          <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:10px;background:{cat_color};color:#fff;">{cat}</span>
+          <span class="news-cat" style="background:{cat_color};">{cat}</span>
         </div>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:500;color:#3c2e1e;margin-bottom:6px;">{art.get("title","")}</div>
+          <div class="news-title">{art.get("title","")}</div>
           <div class="news-text">{text_html}</div>
           {photos_html}
         </div>
