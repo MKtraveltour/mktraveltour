@@ -117,6 +117,8 @@ TOUR_URLS = {
 
     "kaiun_joshi": "https://travel.mk-group.co.jp/tourkyoto/kaiun2027/",
 
+    "sasayama_botan2027": "https://travel.mk-group.co.jp/tourkyoto/sasayama_botan2027/",
+
 }
 
 HEADERS = {
