@@ -115,6 +115,8 @@ TOUR_URLS = {
 
     "myomanji-haiku": "https://travel.mk-group.co.jp/tourkyoto/myomanji-haiku/",
 
+    "kaiun_joshi": "https://travel.mk-group.co.jp/tourkyoto/kaiun2027/",
+
 }
 
 HEADERS = {
