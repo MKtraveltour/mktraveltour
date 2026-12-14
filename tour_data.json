@@ -17,7 +17,7 @@
       "景色・写真",
       "京都西山"
     ],
-    "updated_at": "2026-12-11T18:46:38.865859",
+    "updated_at": "2026-12-14T16:46:06.182077",
     "error": null
   },
   "ayabe_ajisai": {
@@ -38,7 +38,7 @@
       "神社仏閣",
       "景色・写真"
     ],
-    "updated_at": "2026-12-11T18:46:39.398883",
+    "updated_at": "2026-12-14T16:46:06.848279",
     "error": null
   },
   "rousoku": {
@@ -68,7 +68,7 @@
       "日帰り旅行",
       "夏のツアー"
     ],
-    "updated_at": "2026-12-11T18:46:39.683895",
+    "updated_at": "2026-12-14T16:46:07.641563",
     "error": null
   },
   "himatsuri_stay": {
@@ -96,7 +96,7 @@
       "ナイトツアー",
       "秋のツアー"
     ],
-    "updated_at": "2026-12-11T18:46:39.983910",
+    "updated_at": "2026-12-14T16:46:08.449350",
     "error": null
   },
   "okuribi": {
@@ -119,7 +119,7 @@
       "乗合",
       "夏のツアー"
     ],
-    "updated_at": "2026-12-11T18:46:40.510835",
+    "updated_at": "2026-12-14T16:46:09.407407",
     "error": null
   },
   "kokoro_utsushi": {
@@ -143,7 +143,7 @@
       "期間限定",
       "送迎場所指定OK"
     ],
-    "updated_at": "2026-12-11T18:46:40.815848",
+    "updated_at": "2026-12-14T16:46:10.406317",
     "error": null
   },
   "satsuei": {
@@ -170,7 +170,7 @@
       "ガイド・講座",
       "期間限定"
     ],
-    "updated_at": "2026-12-11T18:46:41.095869",
+    "updated_at": "2026-12-14T16:46:11.241925",
     "error": null
   },
   "momidiya": {
@@ -197,7 +197,7 @@
       "夏のツアー",
       "夏旅"
     ],
-    "updated_at": "2026-12-11T18:46:41.594884",
+    "updated_at": "2026-12-14T16:46:11.812823",
     "error": null
   },
   "himatsuri_1day": {
@@ -225,7 +225,7 @@
       "ナイトツアー",
       "秋のツアー"
     ],
-    "updated_at": "2026-12-11T18:46:41.911907",
+    "updated_at": "2026-12-14T16:46:12.890899",
     "error": null
   },
   "furin_shojuin2026": {
@@ -246,7 +246,7 @@
       "京都タクシー観光",
       "日帰り旅行"
     ],
-    "updated_at": "2026-12-11T18:46:42.192912",
+    "updated_at": "2026-12-14T16:46:13.811567",
     "error": null
   },
   "migidaimonji2026": {
@@ -270,7 +270,7 @@
       "乗合",
       "夏のツアー"
     ],
-    "updated_at": "2026-12-11T18:46:42.485934",
+    "updated_at": "2026-12-14T16:46:14.795948",
     "error": null
   },
   "himatsuri2026": {
@@ -298,7 +298,7 @@
       "ナイトツアー",
       "秋のツアー"
     ],
-    "updated_at": "2026-12-11T18:46:42.767950",
+    "updated_at": "2026-12-14T16:46:15.890923",
     "error": null
   },
   "miyama_ishida": {
@@ -320,7 +320,7 @@
       "歴史",
       "京都美山"
     ],
-    "updated_at": "2026-12-11T18:46:44.087006",
+    "updated_at": "2026-12-14T16:46:17.511276",
     "error": null
   },
   "yuzengiku2026": {
@@ -344,7 +344,7 @@
       "夏のツアー",
       "夏旅"
     ],
-    "updated_at": "2026-12-11T18:46:44.381012",
+    "updated_at": "2026-12-14T16:46:18.465137",
     "error": null
   },
   "yokokuji_shuttle": {
@@ -367,7 +367,7 @@
       "京都タクシー観光",
       "日帰り旅行"
     ],
-    "updated_at": "2026-12-11T18:46:44.653025",
+    "updated_at": "2026-12-14T16:46:19.396430",
     "error": null
   },
   "shojuin_sogei": {
@@ -389,7 +389,7 @@
       "京都タクシー観光",
       "日帰り旅行"
     ],
-    "updated_at": "2026-12-11T18:46:44.927662",
+    "updated_at": "2026-12-14T16:46:20.030895",
     "error": null
   },
   "uma": {
@@ -420,7 +420,7 @@
       "京都タクシー観光",
       "日帰り旅行"
     ],
-    "updated_at": "2026-12-11T18:46:45.229681",
+    "updated_at": "2026-12-14T16:46:20.521781",
     "error": null
   },
   "narihira_nishiyama": {
@@ -433,13 +433,7 @@
       "随時催行",
       "※1名様からお申込み可能ですが、4名様以上で催行いたします。"
     ],
-    "statuses": [
-      {
-        "date": "12/17",
-        "label": "あと３名",
-        "type": "few"
-      }
-    ],
+    "statuses": [],
     "tags": [
       "神社仏閣",
       "景色・写真",
@@ -449,7 +443,7 @@
       "京都タクシー観光",
       "日帰り旅行"
     ],
-    "updated_at": "2026-12-11T18:46:45.755368",
+    "updated_at": "2026-12-14T16:46:21.444689",
     "error": null
   },
   "tango": {
@@ -471,7 +465,7 @@
       "貸切",
       "日帰り旅行"
     ],
-    "updated_at": "2026-12-11T18:46:46.042566",
+    "updated_at": "2026-12-14T16:46:22.428875",
     "error": null
   },
   "baikamo2026": {
@@ -496,7 +490,7 @@
       "日帰り旅行",
       "夏のツアー"
     ],
-    "updated_at": "2026-12-11T18:46:46.325578",
+    "updated_at": "2026-12-14T16:46:22.920136",
     "error": null
   },
   "maizuru_ajisai": {
@@ -521,7 +515,7 @@
       "神社仏閣",
       "景色・写真"
     ],
-    "updated_at": "2026-12-11T18:46:46.620709",
+    "updated_at": "2026-12-14T16:46:23.872055",
     "error": null
   },
   "yawata": {
@@ -543,7 +537,7 @@
       "京都タクシー観光",
       "日帰り旅行"
     ],
-    "updated_at": "2026-12-11T18:46:46.901722",
+    "updated_at": "2026-12-14T16:46:24.156584",
     "error": null
   },
   "shasou": {
@@ -564,7 +558,7 @@
       "歴史",
       "京都美山"
     ],
-    "updated_at": "2026-12-11T18:46:47.190735",
+    "updated_at": "2026-12-14T16:46:25.140004",
     "error": null
   },
   "kayabuki_himawari": {
@@ -579,7 +573,7 @@
     ],
     "statuses": [],
     "tags": [],
-    "updated_at": "2026-12-11T18:46:48.489796",
+    "updated_at": "2026-12-14T16:46:26.060320",
     "error": null,
     "hidden": true,
     "manual_hidden": true
@@ -605,7 +599,7 @@
       "乗合",
       "夏のツアー"
     ],
-    "updated_at": "2026-12-11T18:46:48.782190",
+    "updated_at": "2026-12-14T16:46:27.313892",
     "error": null
   },
   "chikubushima": {
@@ -625,7 +619,7 @@
       "history",
       "summer"
     ],
-    "updated_at": "2026-12-11T18:46:49.059204",
+    "updated_at": "2026-12-14T16:46:27.820708",
     "error": null,
     "hidden": false
   },
@@ -643,7 +637,7 @@
     "tags": [
       "flower"
     ],
-    "updated_at": "2026-12-11T18:46:49.347309",
+    "updated_at": "2026-12-14T16:46:28.566796",
     "error": null,
     "hidden": false
   },
@@ -662,7 +656,7 @@
       "history",
       "summer"
     ],
-    "updated_at": "2026-12-11T18:46:49.634229",
+    "updated_at": "2026-12-14T16:46:29.042856",
     "error": null,
     "hidden": false
   },
@@ -682,7 +676,7 @@
       "event",
       "history"
     ],
-    "updated_at": "2026-12-11T18:46:49.910572",
+    "updated_at": "2026-12-14T16:46:30.010701",
     "error": null,
     "hidden": false
   },
@@ -701,7 +695,7 @@
     "tags": [
       "exp"
     ],
-    "updated_at": "2026-12-11T18:46:50.189585",
+    "updated_at": "2026-12-14T16:46:30.534211",
     "error": null,
     "hidden": false
   },
@@ -712,7 +706,7 @@
     "dates": [],
     "statuses": [],
     "error": "ツアーページなし",
-    "updated_at": "2026-12-11T18:46:50.467712",
+    "updated_at": "2026-12-14T16:46:31.104673",
     "hidden": true,
     "manual_hidden": true,
     "tags": [
@@ -733,7 +727,7 @@
     "tags": [
       "exp"
     ],
-    "updated_at": "2026-12-11T18:46:50.738717",
+    "updated_at": "2026-12-14T16:46:31.901634",
     "error": null,
     "hidden": false
   },
@@ -744,7 +738,7 @@
     "dates": [],
     "statuses": [],
     "error": "ツアーページなし",
-    "updated_at": "2026-12-11T18:46:51.017737",
+    "updated_at": "2026-12-14T16:46:32.520319",
     "hidden": true,
     "manual_hidden": true,
     "tags": [
@@ -767,7 +761,7 @@
       "autumn",
       "momiji"
     ],
-    "updated_at": "2026-12-11T18:46:51.291750",
+    "updated_at": "2026-12-14T16:46:33.438254",
     "error": null,
     "hidden": false
   },
@@ -786,7 +780,7 @@
       "autumn",
       "momiji"
     ],
-    "updated_at": "2026-12-11T18:46:51.568294",
+    "updated_at": "2026-12-14T16:46:34.414686",
     "error": null,
     "hidden": false
   },
@@ -821,7 +815,7 @@
       "autumn",
       "momiji"
     ],
-    "updated_at": "2026-12-11T18:46:51.841351",
+    "updated_at": "2026-12-14T16:46:34.906426",
     "error": null,
     "hidden": false
   },
@@ -851,7 +845,7 @@
       "autumn",
       "momiji"
     ],
-    "updated_at": "2026-12-11T18:46:52.136300",
+    "updated_at": "2026-12-14T16:46:35.859666",
     "error": null,
     "hidden": false
   },
@@ -876,7 +870,7 @@
       "autumn",
       "momiji"
     ],
-    "updated_at": "2026-12-11T18:46:52.426528",
+    "updated_at": "2026-12-14T16:46:36.860839",
     "error": null,
     "hidden": false
   },
@@ -895,7 +889,7 @@
       "exp",
       "ガイド・講座"
     ],
-    "updated_at": "2026-12-11T18:46:52.716535",
+    "updated_at": "2026-12-14T16:46:37.812827",
     "error": null,
     "hidden": false
   },
@@ -913,7 +907,7 @@
       "event",
       "winter"
     ],
-    "updated_at": "2026-12-11T18:46:53.014556",
+    "updated_at": "2026-12-14T16:46:38.812824",
     "error": null,
     "hidden": false
   },
@@ -940,7 +934,7 @@
       "winter",
       "momiji"
     ],
-    "updated_at": "2026-12-11T18:46:53.325563",
+    "updated_at": "2026-12-14T16:46:39.590345",
     "error": null,
     "hidden": false
   },
@@ -959,7 +953,7 @@
       "exp",
       "autumn"
     ],
-    "updated_at": "2026-12-11T18:46:53.629357",
+    "updated_at": "2026-12-14T16:46:40.572366",
     "error": null,
     "hidden": false
   },
@@ -980,7 +974,7 @@
       "autumn",
       "momiji"
     ],
-    "updated_at": "2026-12-11T18:46:53.921552",
+    "updated_at": "2026-12-14T16:46:41.508840",
     "error": null,
     "hidden": false
   },
@@ -1000,7 +994,7 @@
       "autumn",
       "momiji"
     ],
-    "updated_at": "2026-12-11T18:46:54.214572",
+    "updated_at": "2026-12-14T16:46:42.429687",
     "error": null,
     "hidden": false
   },
@@ -1018,7 +1012,7 @@
       "event",
       "autumn"
     ],
-    "updated_at": "2026-12-11T18:46:54.508587",
+    "updated_at": "2026-12-14T16:46:43.207393",
     "error": null,
     "hidden": false
   },
@@ -1038,7 +1032,7 @@
       "autumn",
       "momiji"
     ],
-    "updated_at": "2026-12-11T18:46:54.797689",
+    "updated_at": "2026-12-14T16:46:44.144721",
     "error": null,
     "hidden": false
   },
@@ -1058,7 +1052,7 @@
       "history",
       "momiji"
     ],
-    "updated_at": "2026-12-11T18:46:55.091702",
+    "updated_at": "2026-12-14T16:46:45.097118",
     "error": null,
     "hidden": false
   },
@@ -1089,7 +1083,7 @@
       "exp",
       "winter"
     ],
-    "updated_at": "2026-12-11T18:46:55.392716",
+    "updated_at": "2026-12-14T16:46:46.065390",
     "error": null,
     "hidden": false
   },
@@ -1100,7 +1094,7 @@
     "dates": [],
     "statuses": [],
     "error": "ツアーページなし",
-    "updated_at": "2026-12-11T18:46:55.675729",
+    "updated_at": "2026-12-14T16:46:46.667949",
     "hidden": true,
     "manual_hidden": true,
     "tags": [
@@ -1115,7 +1109,7 @@
     "dates": [],
     "statuses": [],
     "error": "ツアーページなし",
-    "updated_at": "2026-12-11T18:46:55.922740",
+    "updated_at": "2026-12-14T16:46:47.159443",
     "hidden": true,
     "manual_hidden": true,
     "tags": [
@@ -1135,7 +1129,7 @@
     "tags": [
       "history"
     ],
-    "updated_at": "2026-12-11T18:46:56.190753",
+    "updated_at": "2026-12-14T16:46:47.953102",
     "error": null,
     "hidden": false
   },
@@ -1157,7 +1151,7 @@
       "history",
       "momiji"
     ],
-    "updated_at": "2026-12-11T18:46:56.491261",
+    "updated_at": "2026-12-14T16:46:48.873443",
     "error": null,
     "hidden": false
   },
@@ -1168,7 +1162,7 @@
     "dates": [],
     "statuses": [],
     "error": "ツアーページなし",
-    "updated_at": "2026-12-11T18:46:56.756012",
+    "updated_at": "2026-12-14T16:46:49.475946",
     "hidden": true,
     "manual_hidden": true,
     "tags": [
@@ -1205,7 +1199,7 @@
       "history",
       "winter"
     ],
-    "updated_at": "2026-12-11T18:46:57.026341",
+    "updated_at": "2026-12-14T16:46:49.760861",
     "error": null,
     "hidden": false
   },
@@ -1239,7 +1233,7 @@
       "exp",
       "winter"
     ],
-    "updated_at": "2026-12-11T18:46:57.317608",
+    "updated_at": "2026-12-14T16:46:50.744302",
     "error": null,
     "hidden": false
   },
@@ -1268,7 +1262,7 @@
     "tags": [
       "winter"
     ],
-    "updated_at": "2026-12-11T18:46:57.598622",
+    "updated_at": "2026-12-14T16:46:51.701208",
     "error": null,
     "hidden": false
   },
@@ -1287,7 +1281,7 @@
       "momiji",
       "ガイド・講座"
     ],
-    "updated_at": "2026-12-11T18:46:57.869633",
+    "updated_at": "2026-12-14T16:46:52.690212",
     "error": null,
     "hidden": false
   },
@@ -1317,7 +1311,7 @@
       "winter",
       "グルメ"
     ],
-    "updated_at": "2026-12-11T18:46:58.162648",
+    "updated_at": "2026-12-14T16:46:52.958946",
     "error": null,
     "hidden": true,
     "manual_hidden": true
@@ -1345,7 +1339,7 @@
       "winter",
       "グルメ"
     ],
-    "updated_at": "2026-12-11T18:46:58.437659",
+    "updated_at": "2026-12-14T16:46:53.879773",
     "error": null,
     "hidden": false
   },
@@ -1364,7 +1358,7 @@
       "winter",
       "ガイド・講座"
     ],
-    "updated_at": "2026-12-11T18:46:58.738673",
+    "updated_at": "2026-12-14T16:46:54.910868",
     "error": null,
     "hidden": false
   },
@@ -1383,7 +1377,7 @@
       "history",
       "winter"
     ],
-    "updated_at": "2026-12-11T18:46:59.037680",
+    "updated_at": "2026-12-14T16:46:55.895045",
     "error": null,
     "hidden": false
   },
@@ -1404,7 +1398,7 @@
       "winter",
       "グルメ"
     ],
-    "updated_at": "2026-12-11T18:46:59.333054",
+    "updated_at": "2026-12-14T16:46:56.815835",
     "error": null,
     "hidden": false
   }
