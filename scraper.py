@@ -119,6 +119,8 @@ TOUR_URLS = {
 
     "sasayama_botan2027": "https://travel.mk-group.co.jp/tourkyoto/sasayama_botan2027/",
 
+    "kyoto-graduation2027": "https://travel.mk-group.co.jp/tourkyoto/kyoto-graduation2027/",
+
 }
 
 HEADERS = {
